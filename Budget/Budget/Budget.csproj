@@ -51,10 +51,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestCertificateThumbprint>B6B2AECC4D618A796850E29A6AE53EC36840B38C</ManifestCertificateThumbprint>
+    <ManifestCertificateThumbprint>3434F486B3AF0E27B5C79D75DC72AC8BF9BAA71A</ManifestCertificateThumbprint>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestKeyFile>Budget_1_TemporaryKey.pfx</ManifestKeyFile>
+    <ManifestKeyFile>Budget_2_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
     <GenerateManifests>true</GenerateManifests>
@@ -217,6 +217,18 @@
     <Compile Include="BalanceCalculationForm.Designer.cs">
       <DependentUpon>BalanceCalculationForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="ViewTripItemizedForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewTripItemizedForm.Designer.cs">
+      <DependentUpon>ViewTripItemizedForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewTripsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewTripsForm.Designer.cs">
+      <DependentUpon>ViewTripsForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="GroupingAccOwnerIsInvestment.cs" />
     <Compile Include="MonthlyAverageExpensesForm.cs">
       <SubType>Form</SubType>
@@ -339,6 +351,12 @@
     <EmbeddedResource Include="BalanceCalculationForm.resx">
       <DependentUpon>BalanceCalculationForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ViewTripItemizedForm.resx">
+      <DependentUpon>ViewTripItemizedForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewTripsForm.resx">
+      <DependentUpon>ViewTripsForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="MonthlyAverageExpensesForm.resx">
       <DependentUpon>MonthlyAverageExpensesForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -392,6 +410,7 @@
       <DependentUpon>TransacListSelector.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Budget_1_TemporaryKey.pfx" />
+    <None Include="Budget_2_TemporaryKey.pfx" />
     <None Include="Budget_TemporaryKey.pfx" />
     <None Include="MainDataSet.xsc">
       <DependentUpon>MainDataSet.xsd</DependentUpon>

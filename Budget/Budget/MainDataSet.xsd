@@ -1148,6 +1148,87 @@ SELECT RefundID, Notes, RefundName FROM Refund WHERE (RefundID = @RefundID)</Com
             </Mappings>
             <Sources />
           </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="ViewTotalsByTypeTableAdapter" GeneratorDataComponentClassName="ViewTotalsByTypeTableAdapter" Name="ViewTotalsByType" UserDataComponentName="ViewTotalsByTypeTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="BudgetConnectionString (Settings)" DbObjectName="Budget.dbo.ViewTotalsByType" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Fill" GenerateShortCommands="false" GeneratorSourceName="Fill" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT TrType, TypeName, ParentGrouping, Amt, AmtAdjusted
+FROM   ViewTotalsByType
+ORDER BY TrType</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="TrType" DataSetColumn="TrType" />
+              <Mapping SourceColumn="TypeName" DataSetColumn="TypeName" />
+              <Mapping SourceColumn="ParentGrouping" DataSetColumn="ParentGrouping" />
+              <Mapping SourceColumn="Amt" DataSetColumn="Amt" />
+              <Mapping SourceColumn="AmtAdjusted" DataSetColumn="AmtAdjusted" />
+            </Mappings>
+            <Sources>
+              <DbSource ConnectionRef="BudgetConnectionString (Settings)" DbObjectName="Budget.dbo.ViewTotalsByType" DbObjectType="View" FillMethodModifier="Public" FillMethodName="FillTrips" GenerateMethods="Fill" GenerateShortCommands="true" GeneratorSourceName="FillTrips" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy" UserSourceName="FillTrips">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT TrType, TypeName, ParentGrouping, Amt, AmtAdjusted
+FROM   ViewTotalsByType
+WHERE (ParentGrouping = 'TRAV_')
+ORDER BY TrType</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </Sources>
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="ViewBudgetTableAdapter" GeneratorDataComponentClassName="ViewBudgetTableAdapter" Name="ViewBudget" UserDataComponentName="ViewBudgetTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="BudgetConnectionString (Settings)" DbObjectName="Budget.dbo.ViewBudget" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Fill" GenerateShortCommands="false" GeneratorSourceName="Fill" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT ID, TrDate, Amount, AmountNormalized, AmountRefundAdjusted, AmountRefundAdjustedNormalized, TrType, Grouping, Descrip, Account, TrCode, Balance, Comment, Descrip2, IsIncome, AcctTransfer, MonthWithMBOffset
+FROM   ViewBudget</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="ID" DataSetColumn="ID" />
+              <Mapping SourceColumn="TrDate" DataSetColumn="TrDate" />
+              <Mapping SourceColumn="Amount" DataSetColumn="Amount" />
+              <Mapping SourceColumn="AmountNormalized" DataSetColumn="AmountNormalized" />
+              <Mapping SourceColumn="AmountRefundAdjusted" DataSetColumn="AmountRefundAdjusted" />
+              <Mapping SourceColumn="AmountRefundAdjustedNormalized" DataSetColumn="AmountRefundAdjustedNormalized" />
+              <Mapping SourceColumn="TrType" DataSetColumn="TrType" />
+              <Mapping SourceColumn="Grouping" DataSetColumn="Grouping" />
+              <Mapping SourceColumn="Descrip" DataSetColumn="Descrip" />
+              <Mapping SourceColumn="Account" DataSetColumn="Account" />
+              <Mapping SourceColumn="TrCode" DataSetColumn="TrCode" />
+              <Mapping SourceColumn="Balance" DataSetColumn="Balance" />
+              <Mapping SourceColumn="Comment" DataSetColumn="Comment" />
+              <Mapping SourceColumn="Descrip2" DataSetColumn="Descrip2" />
+              <Mapping SourceColumn="IsIncome" DataSetColumn="IsIncome" />
+              <Mapping SourceColumn="AcctTransfer" DataSetColumn="AcctTransfer" />
+              <Mapping SourceColumn="MonthWithMBOffset" DataSetColumn="MonthWithMBOffset" />
+            </Mappings>
+            <Sources>
+              <DbSource ConnectionRef="BudgetConnectionString (Settings)" DbObjectName="Budget.dbo.ViewBudget" DbObjectType="View" FillMethodModifier="Public" FillMethodName="FillBy" GenerateMethods="Fill" GenerateShortCommands="true" GeneratorSourceName="FillBy" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetDataBy" UserSourceName="FillBy">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT ID, TrDate, Amount, AmountNormalized, AmountRefundAdjusted, AmountRefundAdjustedNormalized, TrType, Grouping, Descrip, Account, TrCode, Balance, Comment, Descrip2, IsIncome, AcctTransfer, MonthWithMBOffset
+FROM   ViewBudget
+WHERE (TrType = @TrType)
+ORDER BY TrDate, ID</CommandText>
+                    <Parameters>
+                      <Parameter AllowDbNull="true" AutogeneratedName="TrType" ColumnName="TrType" DataSourceName="Budget.dbo.ViewBudget" DataTypeServer="char(8)" DbType="AnsiString" Direction="Input" ParameterName="@TrType" Precision="0" ProviderType="Char" Scale="0" Size="8" SourceColumn="TrType" SourceColumnNullMapping="false" SourceVersion="Current" />
+                    </Parameters>
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </Sources>
+          </TableAdapter>
         </Tables>
         <Sources />
       </DataSource>
@@ -1617,7 +1698,7 @@ SELECT RefundID, Notes, RefundName FROM Refund WHERE (RefundID = @RefundID)</Com
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="GroupingKey" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="GroupingKeyColumn" msprop:Generator_ColumnPropNameInRow="GroupingKey" msprop:Generator_UserColumnName="GroupingKey" msprop:Generator_ColumnVarNameInTable="columnGroupingKey" minOccurs="0">
+              <xs:element name="GroupingKey" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="GroupingKeyColumn" msprop:Generator_ColumnPropNameInRow="GroupingKey" msprop:Generator_UserColumnName="GroupingKey" msprop:Generator_ColumnVarNameInTable="columnGroupingKey">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="9" />
@@ -1647,8 +1728,8 @@ SELECT RefundID, Notes, RefundName FROM Refund WHERE (RefundID = @RefundID)</Com
                 </xs:simpleType>
               </xs:element>
               <xs:element name="SelectorTypeOrder" msprop:Generator_ColumnPropNameInTable="SelectorTypeOrderColumn" msprop:Generator_ColumnPropNameInRow="SelectorTypeOrder" msprop:Generator_UserColumnName="SelectorTypeOrder" msprop:Generator_ColumnVarNameInTable="columnSelectorTypeOrder" type="xs:int" />
-              <xs:element name="IsIncome" msprop:Generator_UserColumnName="IsIncome" msprop:Generator_ColumnPropNameInTable="IsIncomeColumn" msprop:Generator_ColumnPropNameInRow="IsIncome" msprop:Generator_ColumnVarNameInTable="columnIsIncome" type="xs:int" />
-              <xs:element name="FullConvenienceOrder" msprop:Generator_ColumnPropNameInRow="FullConvenienceOrder" msprop:Generator_ColumnPropNameInTable="FullConvenienceOrderColumn" msprop:Generator_ColumnVarNameInTable="columnFullConvenienceOrder" msprop:Generator_UserColumnName="FullConvenienceOrder" minOccurs="0">
+              <xs:element name="IsIncome" msprop:Generator_ColumnPropNameInTable="IsIncomeColumn" msprop:Generator_ColumnPropNameInRow="IsIncome" msprop:Generator_UserColumnName="IsIncome" msprop:Generator_ColumnVarNameInTable="columnIsIncome" type="xs:int" />
+              <xs:element name="FullConvenienceOrder" msprop:Generator_UserColumnName="FullConvenienceOrder" msprop:Generator_ColumnPropNameInTable="FullConvenienceOrderColumn" msprop:Generator_ColumnPropNameInRow="FullConvenienceOrder" msprop:Generator_ColumnVarNameInTable="columnFullConvenienceOrder" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="4000" />
@@ -1768,6 +1849,100 @@ SELECT RefundID, Notes, RefundName FROM Refund WHERE (RefundID = @RefundID)</Com
             </xs:sequence>
           </xs:complexType>
         </xs:element>
+        <xs:element name="ViewTotalsByType" msprop:Generator_RowEvHandlerName="ViewTotalsByTypeRowChangeEventHandler" msprop:Generator_RowDeletedName="ViewTotalsByTypeRowDeleted" msprop:Generator_RowDeletingName="ViewTotalsByTypeRowDeleting" msprop:Generator_RowEvArgName="ViewTotalsByTypeRowChangeEvent" msprop:Generator_TablePropName="ViewTotalsByType" msprop:Generator_RowChangedName="ViewTotalsByTypeRowChanged" msprop:Generator_RowChangingName="ViewTotalsByTypeRowChanging" msprop:Generator_TableClassName="ViewTotalsByTypeDataTable" msprop:Generator_RowClassName="ViewTotalsByTypeRow" msprop:Generator_TableVarName="tableViewTotalsByType" msprop:Generator_UserTableName="ViewTotalsByType">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TrType" msprop:Generator_ColumnPropNameInRow="TrType" msprop:Generator_ColumnPropNameInTable="TrTypeColumn" msprop:Generator_ColumnVarNameInTable="columnTrType" msprop:Generator_UserColumnName="TrType" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="8" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TypeName" msprop:Generator_ColumnPropNameInRow="TypeName" msprop:Generator_ColumnPropNameInTable="TypeNameColumn" msprop:Generator_ColumnVarNameInTable="columnTypeName" msprop:Generator_UserColumnName="TypeName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ParentGrouping" msprop:Generator_ColumnPropNameInRow="ParentGrouping" msprop:Generator_ColumnPropNameInTable="ParentGroupingColumn" msprop:Generator_ColumnVarNameInTable="columnParentGrouping" msprop:Generator_UserColumnName="ParentGrouping" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="8" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Amt" msprop:Generator_ColumnPropNameInRow="Amt" msprop:Generator_ColumnPropNameInTable="AmtColumn" msprop:Generator_ColumnVarNameInTable="columnAmt" msprop:Generator_UserColumnName="Amt" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AmtAdjusted" msprop:Generator_ColumnPropNameInRow="AmtAdjusted" msprop:Generator_ColumnPropNameInTable="AmtAdjustedColumn" msprop:Generator_ColumnVarNameInTable="columnAmtAdjusted" msprop:Generator_UserColumnName="AmtAdjusted" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="ViewBudget" msprop:Generator_RowEvHandlerName="ViewBudgetRowChangeEventHandler" msprop:Generator_RowDeletedName="ViewBudgetRowDeleted" msprop:Generator_RowDeletingName="ViewBudgetRowDeleting" msprop:Generator_RowEvArgName="ViewBudgetRowChangeEvent" msprop:Generator_TablePropName="ViewBudget" msprop:Generator_RowChangedName="ViewBudgetRowChanged" msprop:Generator_RowChangingName="ViewBudgetRowChanging" msprop:Generator_TableClassName="ViewBudgetDataTable" msprop:Generator_RowClassName="ViewBudgetRow" msprop:Generator_TableVarName="tableViewBudget" msprop:Generator_UserTableName="ViewBudget">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ID" msprop:Generator_ColumnPropNameInRow="ID" msprop:Generator_ColumnPropNameInTable="IDColumn" msprop:Generator_ColumnVarNameInTable="columnID" msprop:Generator_UserColumnName="ID" type="xs:int" />
+              <xs:element name="TrDate" msprop:Generator_ColumnPropNameInRow="TrDate" msprop:Generator_ColumnPropNameInTable="TrDateColumn" msprop:Generator_ColumnVarNameInTable="columnTrDate" msprop:Generator_UserColumnName="TrDate" type="xs:dateTime" />
+              <xs:element name="Amount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_UserColumnName="Amount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AmountNormalized" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="AmountNormalized" msprop:Generator_ColumnPropNameInTable="AmountNormalizedColumn" msprop:Generator_ColumnVarNameInTable="columnAmountNormalized" msprop:Generator_UserColumnName="AmountNormalized" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AmountRefundAdjusted" msprop:Generator_ColumnPropNameInRow="AmountRefundAdjusted" msprop:Generator_ColumnPropNameInTable="AmountRefundAdjustedColumn" msprop:Generator_ColumnVarNameInTable="columnAmountRefundAdjusted" msprop:Generator_UserColumnName="AmountRefundAdjusted" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AmountRefundAdjustedNormalized" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="AmountRefundAdjustedNormalized" msprop:Generator_ColumnPropNameInTable="AmountRefundAdjustedNormalizedColumn" msprop:Generator_ColumnVarNameInTable="columnAmountRefundAdjustedNormalized" msprop:Generator_UserColumnName="AmountRefundAdjustedNormalized" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrType" msprop:Generator_ColumnPropNameInRow="TrType" msprop:Generator_ColumnPropNameInTable="TrTypeColumn" msprop:Generator_ColumnVarNameInTable="columnTrType" msprop:Generator_UserColumnName="TrType" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="8" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Grouping" msprop:Generator_ColumnPropNameInRow="Grouping" msprop:Generator_ColumnPropNameInTable="GroupingColumn" msprop:Generator_ColumnVarNameInTable="columnGrouping" msprop:Generator_UserColumnName="Grouping" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Descrip" msprop:Generator_ColumnPropNameInRow="Descrip" msprop:Generator_ColumnPropNameInTable="DescripColumn" msprop:Generator_ColumnVarNameInTable="columnDescrip" msprop:Generator_UserColumnName="Descrip" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Account" msprop:Generator_ColumnPropNameInRow="Account" msprop:Generator_ColumnPropNameInTable="AccountColumn" msprop:Generator_ColumnVarNameInTable="columnAccount" msprop:Generator_UserColumnName="Account">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="4" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TrCode" msprop:Generator_ColumnPropNameInRow="TrCode" msprop:Generator_ColumnPropNameInTable="TrCodeColumn" msprop:Generator_ColumnVarNameInTable="columnTrCode" msprop:Generator_UserColumnName="TrCode" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Balance" msprop:Generator_ColumnPropNameInRow="Balance" msprop:Generator_ColumnPropNameInTable="BalanceColumn" msprop:Generator_ColumnVarNameInTable="columnBalance" msprop:Generator_UserColumnName="Balance" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Comment" msprop:Generator_ColumnPropNameInRow="Comment" msprop:Generator_ColumnPropNameInTable="CommentColumn" msprop:Generator_ColumnVarNameInTable="columnComment" msprop:Generator_UserColumnName="Comment" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Descrip2" msprop:Generator_ColumnPropNameInRow="Descrip2" msprop:Generator_ColumnPropNameInTable="Descrip2Column" msprop:Generator_ColumnVarNameInTable="columnDescrip2" msprop:Generator_UserColumnName="Descrip2" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IsIncome" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="IsIncome" msprop:Generator_ColumnPropNameInTable="IsIncomeColumn" msprop:Generator_ColumnVarNameInTable="columnIsIncome" msprop:Generator_UserColumnName="IsIncome" type="xs:int" minOccurs="0" />
+              <xs:element name="AcctTransfer" msprop:Generator_ColumnPropNameInRow="AcctTransfer" msprop:Generator_ColumnPropNameInTable="AcctTransferColumn" msprop:Generator_ColumnVarNameInTable="columnAcctTransfer" msprop:Generator_UserColumnName="AcctTransfer" type="xs:boolean" />
+              <xs:element name="MonthWithMBOffset" msprop:Generator_ColumnPropNameInRow="MonthWithMBOffset" msprop:Generator_ColumnPropNameInTable="MonthWithMBOffsetColumn" msprop:Generator_ColumnVarNameInTable="columnMonthWithMBOffset" msprop:Generator_UserColumnName="MonthWithMBOffset" type="xs:dateTime" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
       </xs:choice>
     </xs:complexType>
     <xs:unique name="Constraint1" msdata:PrimaryKey="true">
@@ -1832,21 +2007,25 @@ SELECT RefundID, Notes, RefundName FROM Refund WHERE (RefundID = @RefundID)</Com
       <xs:selector xpath=".//mstns:Refund" />
       <xs:field xpath="mstns:RefundID" />
     </xs:unique>
+    <xs:unique name="ViewBudget_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:ViewBudget" />
+      <xs:field xpath="mstns:ID" />
+    </xs:unique>
   </xs:element>
   <xs:annotation>
     <xs:appinfo>
-      <msdata:Relationship name="FK_SharePrice_Fund" msdata:parent="Fund" msdata:child="SharePrice" msdata:parentkey="FundID" msdata:childkey="Fund" msprop:Generator_UserParentTable="Fund" msprop:Generator_UserChildTable="SharePrice" msprop:Generator_RelationVarName="relationFK_SharePrice_Fund" msprop:Generator_ChildPropName="GetSharePriceRows" msprop:Generator_UserRelationName="FK_SharePrice_Fund" msprop:Generator_ParentPropName="FundRow" />
-      <msdata:Relationship name="FK_BudgetSourceFileItems_BudgetSourceFile1" msdata:parent="SourceFile" msdata:child="SourceFileItems" msdata:parentkey="FileID" msdata:childkey="SourceFile" msprop:Generator_UserParentTable="SourceFile" msprop:Generator_UserChildTable="SourceFileItems" msprop:Generator_RelationVarName="relationFK_BudgetSourceFileItems_BudgetSourceFile1" msprop:Generator_ChildPropName="GetSourceFileItemsRows" msprop:Generator_UserRelationName="FK_BudgetSourceFileItems_BudgetSourceFile1" msprop:Generator_ParentPropName="SourceFileRow" />
-      <msdata:Relationship name="FK_ShareQuantity_BudgetAccount1" msdata:parent="Account" msdata:child="ShareQuantity" msdata:parentkey="AccountID" msdata:childkey="SQAccount" msprop:Generator_UserParentTable="Account" msprop:Generator_UserChildTable="ShareQuantity" msprop:Generator_RelationVarName="relationFK_ShareQuantity_BudgetAccount1" msprop:Generator_ChildPropName="GetShareQuantityRows" msprop:Generator_ParentPropName="AccountRow" msprop:Generator_UserRelationName="FK_ShareQuantity_BudgetAccount1" />
-      <msdata:Relationship name="FK_BudgetAccount_AccountOwner1" msdata:parent="AccountOwner" msdata:child="Account" msdata:parentkey="OwnerID" msdata:childkey="AccountOwner" msprop:Generator_UserParentTable="AccountOwner" msprop:Generator_UserChildTable="Account" msprop:Generator_RelationVarName="relationFK_BudgetAccount_AccountOwner1" msprop:Generator_ChildPropName="GetAccountRows" msprop:Generator_UserRelationName="FK_BudgetAccount_AccountOwner1" msprop:Generator_ParentPropName="AccountOwnerRow" />
-      <msdata:Relationship name="FK_BudgetAccount_AccountType1" msdata:parent="AccountType" msdata:child="Account" msdata:parentkey="TypeCode" msdata:childkey="AccountType" msprop:Generator_UserParentTable="AccountType" msprop:Generator_UserChildTable="Account" msprop:Generator_RelationVarName="relationFK_BudgetAccount_AccountType1" msprop:Generator_ChildPropName="GetAccountRows" msprop:Generator_UserRelationName="FK_BudgetAccount_AccountType1" msprop:Generator_ParentPropName="AccountTypeRow" />
-      <msdata:Relationship name="FK_BudgetAccount_BudgetSourceFileFormat1" msdata:parent="SourceFileFormat" msdata:child="Account" msdata:parentkey="FormatCode" msdata:childkey="DefaultFormatAutoEntry" msprop:Generator_UserParentTable="SourceFileFormat" msprop:Generator_UserChildTable="Account" msprop:Generator_RelationVarName="relationFK_BudgetAccount_BudgetSourceFileFormat1" msprop:Generator_ChildPropName="GetAccountRowsByFK_BudgetAccount_BudgetSourceFileFormat1" msprop:Generator_UserRelationName="FK_BudgetAccount_BudgetSourceFileFormat1" msprop:Generator_ParentPropName="SourceFileFormatRowByFK_BudgetAccount_BudgetSourceFileFormat1" />
-      <msdata:Relationship name="FK_BudgetAccount_BudgetSourceFileFormat2" msdata:parent="SourceFileFormat" msdata:child="Account" msdata:parentkey="FormatCode" msdata:childkey="DefaultFormatManualEntry" msprop:Generator_UserParentTable="SourceFileFormat" msprop:Generator_UserChildTable="Account" msprop:Generator_RelationVarName="relationFK_BudgetAccount_BudgetSourceFileFormat2" msprop:Generator_ChildPropName="GetAccountRowsByFK_BudgetAccount_BudgetSourceFileFormat2" msprop:Generator_UserRelationName="FK_BudgetAccount_BudgetSourceFileFormat2" msprop:Generator_ParentPropName="SourceFileFormatRowByFK_BudgetAccount_BudgetSourceFileFormat2" />
-      <msdata:Relationship name="FK_BudgetAccount_Fund1" msdata:parent="Fund" msdata:child="Account" msdata:parentkey="FundID" msdata:childkey="Fund" msprop:Generator_UserParentTable="Fund" msprop:Generator_UserChildTable="Account" msprop:Generator_RelationVarName="relationFK_BudgetAccount_Fund1" msprop:Generator_ChildPropName="GetAccountRows" msprop:Generator_UserRelationName="FK_BudgetAccount_Fund1" msprop:Generator_ParentPropName="FundRow" />
-      <msdata:Relationship name="FK_Budget_BudgetTypeGroupings" msdata:parent="TransacType" msdata:child="Transac" msdata:parentkey="TRTypeID" msdata:childkey="TrType" msprop:Generator_UserParentTable="TransacType" msprop:Generator_UserChildTable="Transac" msprop:Generator_RelationVarName="relationFK_Budget_BudgetTypeGroupings" msprop:Generator_ChildPropName="GetTransacRows" msprop:Generator_ParentPropName="TransacTypeRow" msprop:Generator_UserRelationName="FK_Budget_BudgetTypeGroupings" />
-      <msdata:Relationship name="FK_BudgetTypeGroupings_BudgetTypeGroupings" msdata:parent="TransacType" msdata:child="TransacType" msdata:parentkey="TRTypeID" msdata:childkey="ParentGroupingID" msprop:Generator_UserParentTable="TransacType" msprop:Generator_UserChildTable="TransacType" msprop:Generator_RelationVarName="relationFK_BudgetTypeGroupings_BudgetTypeGroupings" msprop:Generator_ChildPropName="GetTransacTypeRows" msprop:Generator_ParentPropName="TransacTypeRowParent" msprop:Generator_UserRelationName="FK_BudgetTypeGroupings_BudgetTypeGroupings" />
-      <msdata:Relationship name="FK_BudgetTypePattern_BudgetTypeGroupings" msdata:parent="TransacType" msdata:child="TransacTypePattern" msdata:parentkey="TRTypeID" msdata:childkey="TrType" msprop:Generator_UserParentTable="TransacType" msprop:Generator_UserChildTable="TransacTypePattern" msprop:Generator_RelationVarName="relationFK_BudgetTypePattern_BudgetTypeGroupings" msprop:Generator_ChildPropName="GetTransacTypePatternRows" msprop:Generator_ParentPropName="TransacTypeRow" msprop:Generator_UserRelationName="FK_BudgetTypePattern_BudgetTypeGroupings" />
-      <msdata:Relationship name="FK_Transac_Refund" msdata:parent="Refund" msdata:child="Transac" msdata:parentkey="RefundID" msdata:childkey="RefundID" msprop:Generator_UserParentTable="Refund" msprop:Generator_UserChildTable="Transac" msprop:Generator_RelationVarName="relationFK_Transac_Refund" msprop:Generator_ChildPropName="GetTransacRows" msprop:Generator_ParentPropName="RefundRow" msprop:Generator_UserRelationName="FK_Transac_Refund" />
+      <msdata:Relationship name="FK_SharePrice_Fund" msdata:parent="Fund" msdata:child="SharePrice" msdata:parentkey="FundID" msdata:childkey="Fund" msprop:Generator_UserParentTable="Fund" msprop:Generator_UserChildTable="SharePrice" msprop:Generator_RelationVarName="relationFK_SharePrice_Fund" msprop:Generator_ChildPropName="GetSharePriceRows" msprop:Generator_ParentPropName="FundRow" msprop:Generator_UserRelationName="FK_SharePrice_Fund" />
+      <msdata:Relationship name="FK_BudgetSourceFileItems_BudgetSourceFile1" msdata:parent="SourceFile" msdata:child="SourceFileItems" msdata:parentkey="FileID" msdata:childkey="SourceFile" msprop:Generator_UserParentTable="SourceFile" msprop:Generator_UserChildTable="SourceFileItems" msprop:Generator_RelationVarName="relationFK_BudgetSourceFileItems_BudgetSourceFile1" msprop:Generator_ChildPropName="GetSourceFileItemsRows" msprop:Generator_ParentPropName="SourceFileRow" msprop:Generator_UserRelationName="FK_BudgetSourceFileItems_BudgetSourceFile1" />
+      <msdata:Relationship name="FK_ShareQuantity_BudgetAccount1" msdata:parent="Account" msdata:child="ShareQuantity" msdata:parentkey="AccountID" msdata:childkey="SQAccount" msprop:Generator_UserParentTable="Account" msprop:Generator_UserChildTable="ShareQuantity" msprop:Generator_RelationVarName="relationFK_ShareQuantity_BudgetAccount1" msprop:Generator_ChildPropName="GetShareQuantityRows" msprop:Generator_UserRelationName="FK_ShareQuantity_BudgetAccount1" msprop:Generator_ParentPropName="AccountRow" />
+      <msdata:Relationship name="FK_BudgetAccount_AccountOwner1" msdata:parent="AccountOwner" msdata:child="Account" msdata:parentkey="OwnerID" msdata:childkey="AccountOwner" msprop:Generator_UserParentTable="AccountOwner" msprop:Generator_UserChildTable="Account" msprop:Generator_RelationVarName="relationFK_BudgetAccount_AccountOwner1" msprop:Generator_ChildPropName="GetAccountRows" msprop:Generator_ParentPropName="AccountOwnerRow" msprop:Generator_UserRelationName="FK_BudgetAccount_AccountOwner1" />
+      <msdata:Relationship name="FK_BudgetAccount_AccountType1" msdata:parent="AccountType" msdata:child="Account" msdata:parentkey="TypeCode" msdata:childkey="AccountType" msprop:Generator_UserParentTable="AccountType" msprop:Generator_UserChildTable="Account" msprop:Generator_RelationVarName="relationFK_BudgetAccount_AccountType1" msprop:Generator_ChildPropName="GetAccountRows" msprop:Generator_ParentPropName="AccountTypeRow" msprop:Generator_UserRelationName="FK_BudgetAccount_AccountType1" />
+      <msdata:Relationship name="FK_BudgetAccount_BudgetSourceFileFormat1" msdata:parent="SourceFileFormat" msdata:child="Account" msdata:parentkey="FormatCode" msdata:childkey="DefaultFormatAutoEntry" msprop:Generator_UserParentTable="SourceFileFormat" msprop:Generator_UserChildTable="Account" msprop:Generator_RelationVarName="relationFK_BudgetAccount_BudgetSourceFileFormat1" msprop:Generator_ChildPropName="GetAccountRowsByFK_BudgetAccount_BudgetSourceFileFormat1" msprop:Generator_ParentPropName="SourceFileFormatRowByFK_BudgetAccount_BudgetSourceFileFormat1" msprop:Generator_UserRelationName="FK_BudgetAccount_BudgetSourceFileFormat1" />
+      <msdata:Relationship name="FK_BudgetAccount_BudgetSourceFileFormat2" msdata:parent="SourceFileFormat" msdata:child="Account" msdata:parentkey="FormatCode" msdata:childkey="DefaultFormatManualEntry" msprop:Generator_UserParentTable="SourceFileFormat" msprop:Generator_UserChildTable="Account" msprop:Generator_RelationVarName="relationFK_BudgetAccount_BudgetSourceFileFormat2" msprop:Generator_ChildPropName="GetAccountRowsByFK_BudgetAccount_BudgetSourceFileFormat2" msprop:Generator_ParentPropName="SourceFileFormatRowByFK_BudgetAccount_BudgetSourceFileFormat2" msprop:Generator_UserRelationName="FK_BudgetAccount_BudgetSourceFileFormat2" />
+      <msdata:Relationship name="FK_BudgetAccount_Fund1" msdata:parent="Fund" msdata:child="Account" msdata:parentkey="FundID" msdata:childkey="Fund" msprop:Generator_UserParentTable="Fund" msprop:Generator_UserChildTable="Account" msprop:Generator_RelationVarName="relationFK_BudgetAccount_Fund1" msprop:Generator_ChildPropName="GetAccountRows" msprop:Generator_ParentPropName="FundRow" msprop:Generator_UserRelationName="FK_BudgetAccount_Fund1" />
+      <msdata:Relationship name="FK_Budget_BudgetTypeGroupings" msdata:parent="TransacType" msdata:child="Transac" msdata:parentkey="TRTypeID" msdata:childkey="TrType" msprop:Generator_UserParentTable="TransacType" msprop:Generator_UserChildTable="Transac" msprop:Generator_RelationVarName="relationFK_Budget_BudgetTypeGroupings" msprop:Generator_ChildPropName="GetTransacRows" msprop:Generator_UserRelationName="FK_Budget_BudgetTypeGroupings" msprop:Generator_ParentPropName="TransacTypeRow" />
+      <msdata:Relationship name="FK_BudgetTypeGroupings_BudgetTypeGroupings" msdata:parent="TransacType" msdata:child="TransacType" msdata:parentkey="TRTypeID" msdata:childkey="ParentGroupingID" msprop:Generator_UserParentTable="TransacType" msprop:Generator_UserChildTable="TransacType" msprop:Generator_RelationVarName="relationFK_BudgetTypeGroupings_BudgetTypeGroupings" msprop:Generator_ChildPropName="GetTransacTypeRows" msprop:Generator_UserRelationName="FK_BudgetTypeGroupings_BudgetTypeGroupings" msprop:Generator_ParentPropName="TransacTypeRowParent" />
+      <msdata:Relationship name="FK_BudgetTypePattern_BudgetTypeGroupings" msdata:parent="TransacType" msdata:child="TransacTypePattern" msdata:parentkey="TRTypeID" msdata:childkey="TrType" msprop:Generator_UserParentTable="TransacType" msprop:Generator_UserChildTable="TransacTypePattern" msprop:Generator_RelationVarName="relationFK_BudgetTypePattern_BudgetTypeGroupings" msprop:Generator_ChildPropName="GetTransacTypePatternRows" msprop:Generator_UserRelationName="FK_BudgetTypePattern_BudgetTypeGroupings" msprop:Generator_ParentPropName="TransacTypeRow" />
+      <msdata:Relationship name="FK_Transac_Refund" msdata:parent="Refund" msdata:child="Transac" msdata:parentkey="RefundID" msdata:childkey="RefundID" msprop:Generator_UserParentTable="Refund" msprop:Generator_UserChildTable="Transac" msprop:Generator_RelationVarName="relationFK_Transac_Refund" msprop:Generator_ChildPropName="GetTransacRows" msprop:Generator_UserRelationName="FK_Transac_Refund" msprop:Generator_ParentPropName="RefundRow" />
     </xs:appinfo>
   </xs:annotation>
 </xs:schema>

@@ -324,5 +324,11 @@ namespace Budget
         {
             RefreshData();
         }
+
+        private void tripsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ViewTripsForm form = new ViewTripsForm();
+            form.ShowDialog();
+        }
     }
 }

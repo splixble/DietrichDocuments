@@ -64,9 +64,11 @@
             this.dataGridView1.DataSource = this.viewBudgetWithMonthlyBindingSource;
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView1.Location = new System.Drawing.Point(0, 0);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.ReadOnly = true;
-            this.dataGridView1.Size = new System.Drawing.Size(931, 603);
+            this.dataGridView1.RowHeadersWidth = 72;
+            this.dataGridView1.Size = new System.Drawing.Size(1707, 1113);
             this.dataGridView1.TabIndex = 0;
             // 
             // viewBudgetWithMonthlyBindingSource
@@ -87,13 +89,16 @@
             // 
             this.trDateDataGridViewTextBoxColumn.DataPropertyName = "TrDate";
             this.trDateDataGridViewTextBoxColumn.HeaderText = "TrDate";
+            this.trDateDataGridViewTextBoxColumn.MinimumWidth = 9;
             this.trDateDataGridViewTextBoxColumn.Name = "trDateDataGridViewTextBoxColumn";
             this.trDateDataGridViewTextBoxColumn.ReadOnly = true;
+            this.trDateDataGridViewTextBoxColumn.Width = 175;
             // 
             // descripDataGridViewTextBoxColumn
             // 
             this.descripDataGridViewTextBoxColumn.DataPropertyName = "Descrip";
             this.descripDataGridViewTextBoxColumn.HeaderText = "Descrip";
+            this.descripDataGridViewTextBoxColumn.MinimumWidth = 9;
             this.descripDataGridViewTextBoxColumn.Name = "descripDataGridViewTextBoxColumn";
             this.descripDataGridViewTextBoxColumn.ReadOnly = true;
             this.descripDataGridViewTextBoxColumn.Width = 300;
@@ -102,8 +107,10 @@
             // 
             this.TrCode.DataPropertyName = "TrCode";
             this.TrCode.HeaderText = "TrCode";
+            this.TrCode.MinimumWidth = 9;
             this.TrCode.Name = "TrCode";
             this.TrCode.ReadOnly = true;
+            this.TrCode.Width = 175;
             // 
             // amountNormalizedDataGridViewTextBoxColumn
             // 
@@ -112,8 +119,10 @@
             dataGridViewCellStyle1.NullValue = null;
             this.amountNormalizedDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle1;
             this.amountNormalizedDataGridViewTextBoxColumn.HeaderText = "Amount";
+            this.amountNormalizedDataGridViewTextBoxColumn.MinimumWidth = 9;
             this.amountNormalizedDataGridViewTextBoxColumn.Name = "amountNormalizedDataGridViewTextBoxColumn";
             this.amountNormalizedDataGridViewTextBoxColumn.ReadOnly = true;
+            this.amountNormalizedDataGridViewTextBoxColumn.Width = 175;
             // 
             // AmountRefundAdjustedNormalized
             // 
@@ -121,30 +130,37 @@
             dataGridViewCellStyle2.Format = "C2";
             dataGridViewCellStyle2.NullValue = null;
             this.AmountRefundAdjustedNormalized.DefaultCellStyle = dataGridViewCellStyle2;
-            this.AmountRefundAdjustedNormalized.HeaderText = "Amount, refund adj.";
+            this.AmountRefundAdjustedNormalized.HeaderText = "Amount, refund/credit adj.";
+            this.AmountRefundAdjustedNormalized.MinimumWidth = 9;
             this.AmountRefundAdjustedNormalized.Name = "AmountRefundAdjustedNormalized";
             this.AmountRefundAdjustedNormalized.ReadOnly = true;
+            this.AmountRefundAdjustedNormalized.Width = 175;
             // 
             // trTypeDataGridViewTextBoxColumn
             // 
             this.trTypeDataGridViewTextBoxColumn.DataPropertyName = "TrType";
             this.trTypeDataGridViewTextBoxColumn.HeaderText = "TrType";
+            this.trTypeDataGridViewTextBoxColumn.MinimumWidth = 9;
             this.trTypeDataGridViewTextBoxColumn.Name = "trTypeDataGridViewTextBoxColumn";
             this.trTypeDataGridViewTextBoxColumn.ReadOnly = true;
+            this.trTypeDataGridViewTextBoxColumn.Width = 175;
             // 
             // accountDataGridViewTextBoxColumn
             // 
             this.accountDataGridViewTextBoxColumn.DataPropertyName = "Account";
             this.accountDataGridViewTextBoxColumn.HeaderText = "Account";
+            this.accountDataGridViewTextBoxColumn.MinimumWidth = 9;
             this.accountDataGridViewTextBoxColumn.Name = "accountDataGridViewTextBoxColumn";
             this.accountDataGridViewTextBoxColumn.ReadOnly = true;
+            this.accountDataGridViewTextBoxColumn.Width = 175;
             // 
             // MonthGroupingForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(931, 603);
+            this.ClientSize = new System.Drawing.Size(1707, 1113);
             this.Controls.Add(this.dataGridView1);
+            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.Name = "MonthGroupingForm";
             this.Text = "MonthGroupingForm";
             this.Load += new System.EventHandler(this.MonthGroupingForm_Load);
