@@ -93,7 +93,7 @@ namespace Budget
             transacCtrl.TransacAdapter.Update(transacCtrl.TransacTable);
             LoadTransacTable();
             transacCtrl.Grid.Refresh();
-    }
+        }
 
         private void gridGroupingPatterns_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -152,6 +152,11 @@ namespace Budget
 
             // Now, highlight all grid rows that have modified data:
             Utils.SetImportedDataGridRowColors(transacCtrl.Grid);
+        }
+
+        private void transacTypePatternBindingSource_AddingNew(object sender, AddingNewEventArgs e)
+        {
+            // DIAG set default value of false to the AccountXfer  field -- but here? 
         }
     }
 }

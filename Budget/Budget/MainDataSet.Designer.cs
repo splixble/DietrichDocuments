@@ -64,6 +64,8 @@ namespace Budget {
         
         private ViewBudgetDataTable tableViewBudget;
         
+        private TransacContextDataTable tableTransacContext;
+        
         private GroupingsInOrderDataTable tableGroupingsInOrder;
         
         private global::System.Data.DataRelation relationFK_SharePrice_Fund;
@@ -177,6 +179,9 @@ namespace Budget {
                 }
                 if ((ds.Tables["ViewBudget"] != null)) {
                     base.Tables.Add(new ViewBudgetDataTable(ds.Tables["ViewBudget"]));
+                }
+                if ((ds.Tables["TransacContext"] != null)) {
+                    base.Tables.Add(new TransacContextDataTable(ds.Tables["TransacContext"]));
                 }
                 if ((ds.Tables["GroupingsInOrder"] != null)) {
                     base.Tables.Add(new GroupingsInOrderDataTable(ds.Tables["GroupingsInOrder"]));
@@ -403,6 +408,16 @@ namespace Budget {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Browsable(false)]
         [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
+        public TransacContextDataTable TransacContext {
+            get {
+                return this.tableTransacContext;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Browsable(false)]
+        [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
         public GroupingsInOrderDataTable GroupingsInOrder {
             get {
                 return this.tableGroupingsInOrder;
@@ -535,6 +550,9 @@ namespace Budget {
                 }
                 if ((ds.Tables["ViewBudget"] != null)) {
                     base.Tables.Add(new ViewBudgetDataTable(ds.Tables["ViewBudget"]));
+                }
+                if ((ds.Tables["TransacContext"] != null)) {
+                    base.Tables.Add(new TransacContextDataTable(ds.Tables["TransacContext"]));
                 }
                 if ((ds.Tables["GroupingsInOrder"] != null)) {
                     base.Tables.Add(new GroupingsInOrderDataTable(ds.Tables["GroupingsInOrder"]));
@@ -692,6 +710,12 @@ namespace Budget {
                     this.tableViewBudget.InitVars();
                 }
             }
+            this.tableTransacContext = ((TransacContextDataTable)(base.Tables["TransacContext"]));
+            if ((initTable == true)) {
+                if ((this.tableTransacContext != null)) {
+                    this.tableTransacContext.InitVars();
+                }
+            }
             this.tableGroupingsInOrder = ((GroupingsInOrderDataTable)(base.Tables["GroupingsInOrder"]));
             if ((initTable == true)) {
                 if ((this.tableGroupingsInOrder != null)) {
@@ -760,6 +784,8 @@ namespace Budget {
             base.Tables.Add(this.tableViewTotalsByType);
             this.tableViewBudget = new ViewBudgetDataTable();
             base.Tables.Add(this.tableViewBudget);
+            this.tableTransacContext = new TransacContextDataTable();
+            base.Tables.Add(this.tableTransacContext);
             this.tableGroupingsInOrder = new GroupingsInOrderDataTable();
             base.Tables.Add(this.tableGroupingsInOrder);
             this.relationFK_SharePrice_Fund = new global::System.Data.DataRelation("FK_SharePrice_Fund", new global::System.Data.DataColumn[] {
@@ -934,6 +960,12 @@ namespace Budget {
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        private bool ShouldSerializeTransacContext() {
+            return false;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private bool ShouldSerializeGroupingsInOrder() {
             return false;
         }
@@ -1052,6 +1084,9 @@ namespace Budget {
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public delegate void ViewBudgetRowChangeEventHandler(object sender, ViewBudgetRowChangeEvent e);
+        
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        public delegate void TransacContextRowChangeEventHandler(object sender, TransacContextRowChangeEvent e);
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public delegate void GroupingsInOrderRowChangeEventHandler(object sender, GroupingsInOrderRowChangeEvent e);
@@ -4121,6 +4156,8 @@ namespace Budget {
             
             private global::System.Data.DataColumn columnAcctTransfer;
             
+            private global::System.Data.DataColumn columnTrContext;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public TransacDataTable() {
@@ -4284,6 +4321,14 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn TrContextColumn {
+                get {
+                    return this.columnTrContext;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -4319,7 +4364,23 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public TransacRow AddTransacRow(System.DateTime TrDate, string Descrip, string Account, TransacTypeRow parentTransacTypeRowByFK_Budget_BudgetTypeGroupings, string TrCode, decimal Amount, decimal Balance, string Comment, string Descrip2, bool BalanceIsCalculated, string DescripFromVendor, System.DateTime CardTransDate, RefundRow parentRefundRowByFK_Transac_Refund, string RefundNotes, bool AcctTransfer) {
+            public TransacRow AddTransacRow(
+                        System.DateTime TrDate, 
+                        string Descrip, 
+                        string Account, 
+                        TransacTypeRow parentTransacTypeRowByFK_Budget_BudgetTypeGroupings, 
+                        string TrCode, 
+                        decimal Amount, 
+                        decimal Balance, 
+                        string Comment, 
+                        string Descrip2, 
+                        bool BalanceIsCalculated, 
+                        string DescripFromVendor, 
+                        System.DateTime CardTransDate, 
+                        RefundRow parentRefundRowByFK_Transac_Refund, 
+                        string RefundNotes, 
+                        bool AcctTransfer, 
+                        string TrContext) {
                 TransacRow rowTransacRow = ((TransacRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
@@ -4337,7 +4398,8 @@ namespace Budget {
                         CardTransDate,
                         null,
                         RefundNotes,
-                        AcctTransfer};
+                        AcctTransfer,
+                        TrContext};
                 if ((parentTransacTypeRowByFK_Budget_BudgetTypeGroupings != null)) {
                     columnValuesArray[4] = parentTransacTypeRowByFK_Budget_BudgetTypeGroupings[0];
                 }
@@ -4389,6 +4451,7 @@ namespace Budget {
                 this.columnRefundID = base.Columns["RefundID"];
                 this.columnRefundNotes = base.Columns["RefundNotes"];
                 this.columnAcctTransfer = base.Columns["AcctTransfer"];
+                this.columnTrContext = base.Columns["TrContext"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4426,6 +4489,8 @@ namespace Budget {
                 base.Columns.Add(this.columnRefundNotes);
                 this.columnAcctTransfer = new global::System.Data.DataColumn("AcctTransfer", typeof(bool), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAcctTransfer);
+                this.columnTrContext = new global::System.Data.DataColumn("TrContext", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTrContext);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnID}, true));
                 this.columnID.AutoIncrement = true;
@@ -4446,6 +4511,7 @@ namespace Budget {
                 this.columnDescripFromVendor.MaxLength = 500;
                 this.columnRefundNotes.MaxLength = 250;
                 this.columnAcctTransfer.AllowDBNull = false;
+                this.columnTrContext.MaxLength = 8;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -5047,6 +5113,10 @@ namespace Budget {
             
             private global::System.Data.DataColumn columnAmountRefundAdjustedNormalized;
             
+            private global::System.Data.DataColumn columnTrContext;
+            
+            private global::System.Data.DataColumn columnAccountType;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public ViewBudgetWithMonthlyDataTable() {
@@ -5186,6 +5256,22 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn TrContextColumn {
+                get {
+                    return this.columnTrContext;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn AccountTypeColumn {
+                get {
+                    return this.columnAccountType;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -5221,7 +5307,7 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public ViewBudgetWithMonthlyRow AddViewBudgetWithMonthlyRow(System.DateTime TrDate, decimal Amount, decimal AmountNormalized, string TrType, string GroupingKey, string Descrip, string Account, string TrCode, System.DateTime MonthWithMBOffset, string AccountOwner, byte IsInvestment, decimal AmountRefundAdjusted, decimal AmountRefundAdjustedNormalized) {
+            public ViewBudgetWithMonthlyRow AddViewBudgetWithMonthlyRow(System.DateTime TrDate, decimal Amount, decimal AmountNormalized, string TrType, string GroupingKey, string Descrip, string Account, string TrCode, System.DateTime MonthWithMBOffset, string AccountOwner, byte IsInvestment, decimal AmountRefundAdjusted, decimal AmountRefundAdjustedNormalized, string TrContext, string AccountType) {
                 ViewBudgetWithMonthlyRow rowViewBudgetWithMonthlyRow = ((ViewBudgetWithMonthlyRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         TrDate,
@@ -5236,7 +5322,9 @@ namespace Budget {
                         AccountOwner,
                         IsInvestment,
                         AmountRefundAdjusted,
-                        AmountRefundAdjustedNormalized};
+                        AmountRefundAdjustedNormalized,
+                        TrContext,
+                        AccountType};
                 rowViewBudgetWithMonthlyRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowViewBudgetWithMonthlyRow);
                 return rowViewBudgetWithMonthlyRow;
@@ -5272,6 +5360,8 @@ namespace Budget {
                 this.columnIsInvestment = base.Columns["IsInvestment"];
                 this.columnAmountRefundAdjusted = base.Columns["AmountRefundAdjusted"];
                 this.columnAmountRefundAdjustedNormalized = base.Columns["AmountRefundAdjustedNormalized"];
+                this.columnTrContext = base.Columns["TrContext"];
+                this.columnAccountType = base.Columns["AccountType"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -5303,6 +5393,10 @@ namespace Budget {
                 base.Columns.Add(this.columnAmountRefundAdjusted);
                 this.columnAmountRefundAdjustedNormalized = new global::System.Data.DataColumn("AmountRefundAdjustedNormalized", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAmountRefundAdjustedNormalized);
+                this.columnTrContext = new global::System.Data.DataColumn("TrContext", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTrContext);
+                this.columnAccountType = new global::System.Data.DataColumn("AccountType", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnAccountType);
                 this.columnTrDate.AllowDBNull = false;
                 this.columnTrType.MaxLength = 8;
                 this.columnGroupingKey.MaxLength = 255;
@@ -5312,6 +5406,8 @@ namespace Budget {
                 this.columnTrCode.MaxLength = 250;
                 this.columnAccountOwner.MaxLength = 4;
                 this.columnIsInvestment.ReadOnly = true;
+                this.columnTrContext.MaxLength = 8;
+                this.columnAccountType.MaxLength = 1;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -6525,6 +6621,8 @@ namespace Budget {
             
             private global::System.Data.DataColumn columnForAcctTransfer;
             
+            private global::System.Data.DataColumn columnTrContext;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public TransacTypePatternDataTable() {
@@ -6592,6 +6690,14 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn TrContextColumn {
+                get {
+                    return this.columnTrContext;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -6627,13 +6733,14 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public TransacTypePatternRow AddTransacTypePatternRow(string Pattern, TransacTypeRow parentTransacTypeRowByFK_BudgetTypePattern_BudgetTypeGroupings, bool ForAcctTransfer) {
+            public TransacTypePatternRow AddTransacTypePatternRow(string Pattern, TransacTypeRow parentTransacTypeRowByFK_BudgetTypePattern_BudgetTypeGroupings, bool ForAcctTransfer, string TrContext) {
                 TransacTypePatternRow rowTransacTypePatternRow = ((TransacTypePatternRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
                         Pattern,
                         null,
-                        ForAcctTransfer};
+                        ForAcctTransfer,
+                        TrContext};
                 if ((parentTransacTypeRowByFK_BudgetTypePattern_BudgetTypeGroupings != null)) {
                     columnValuesArray[2] = parentTransacTypeRowByFK_BudgetTypePattern_BudgetTypeGroupings[0];
                 }
@@ -6670,6 +6777,7 @@ namespace Budget {
                 this.columnPattern = base.Columns["Pattern"];
                 this.columnTrType = base.Columns["TrType"];
                 this.columnForAcctTransfer = base.Columns["ForAcctTransfer"];
+                this.columnTrContext = base.Columns["TrContext"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -6683,6 +6791,8 @@ namespace Budget {
                 base.Columns.Add(this.columnTrType);
                 this.columnForAcctTransfer = new global::System.Data.DataColumn("ForAcctTransfer", typeof(bool), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnForAcctTransfer);
+                this.columnTrContext = new global::System.Data.DataColumn("TrContext", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTrContext);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnID}, true));
                 this.columnID.AutoIncrement = true;
@@ -6695,6 +6805,7 @@ namespace Budget {
                 this.columnPattern.MaxLength = 2147483647;
                 this.columnTrType.MaxLength = 8;
                 this.columnForAcctTransfer.AllowDBNull = false;
+                this.columnTrContext.MaxLength = 8;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -7461,6 +7572,10 @@ namespace Budget {
             
             private global::System.Data.DataColumn columnMonthWithMBOffset;
             
+            private global::System.Data.DataColumn columnTrContext;
+            
+            private global::System.Data.DataColumn columnContextGrouping;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public ViewBudgetDataTable() {
@@ -7632,6 +7747,22 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn TrContextColumn {
+                get {
+                    return this.columnTrContext;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ContextGroupingColumn {
+                get {
+                    return this.columnContextGrouping;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -7684,7 +7815,9 @@ namespace Budget {
                         string Descrip2, 
                         int IsIncome, 
                         bool AcctTransfer, 
-                        System.DateTime MonthWithMBOffset) {
+                        System.DateTime MonthWithMBOffset, 
+                        string TrContext, 
+                        string ContextGrouping) {
                 ViewBudgetRow rowViewBudgetRow = ((ViewBudgetRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ID,
@@ -7703,7 +7836,9 @@ namespace Budget {
                         Descrip2,
                         IsIncome,
                         AcctTransfer,
-                        MonthWithMBOffset};
+                        MonthWithMBOffset,
+                        TrContext,
+                        ContextGrouping};
                 rowViewBudgetRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowViewBudgetRow);
                 return rowViewBudgetRow;
@@ -7750,6 +7885,8 @@ namespace Budget {
                 this.columnIsIncome = base.Columns["IsIncome"];
                 this.columnAcctTransfer = base.Columns["AcctTransfer"];
                 this.columnMonthWithMBOffset = base.Columns["MonthWithMBOffset"];
+                this.columnTrContext = base.Columns["TrContext"];
+                this.columnContextGrouping = base.Columns["ContextGrouping"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -7789,6 +7926,10 @@ namespace Budget {
                 base.Columns.Add(this.columnAcctTransfer);
                 this.columnMonthWithMBOffset = new global::System.Data.DataColumn("MonthWithMBOffset", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnMonthWithMBOffset);
+                this.columnTrContext = new global::System.Data.DataColumn("TrContext", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTrContext);
+                this.columnContextGrouping = new global::System.Data.DataColumn("ContextGrouping", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnContextGrouping);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnID}, true));
                 this.columnID.AllowDBNull = false;
@@ -7806,6 +7947,8 @@ namespace Budget {
                 this.columnDescrip2.MaxLength = 500;
                 this.columnIsIncome.ReadOnly = true;
                 this.columnAcctTransfer.AllowDBNull = false;
+                this.columnTrContext.MaxLength = 8;
+                this.columnContextGrouping.MaxLength = 250;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -7892,6 +8035,356 @@ namespace Budget {
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "ViewBudgetDataTable";
+                type.Attributes.Add(attribute2);
+                type.Particle = sequence;
+                global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
+                if (xs.Contains(dsSchema.TargetNamespace)) {
+                    global::System.IO.MemoryStream s1 = new global::System.IO.MemoryStream();
+                    global::System.IO.MemoryStream s2 = new global::System.IO.MemoryStream();
+                    try {
+                        global::System.Xml.Schema.XmlSchema schema = null;
+                        dsSchema.Write(s1);
+                        for (global::System.Collections.IEnumerator schemas = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator(); schemas.MoveNext(); ) {
+                            schema = ((global::System.Xml.Schema.XmlSchema)(schemas.Current));
+                            s2.SetLength(0);
+                            schema.Write(s2);
+                            if ((s1.Length == s2.Length)) {
+                                s1.Position = 0;
+                                s2.Position = 0;
+                                for (; ((s1.Position != s1.Length) 
+                                            && (s1.ReadByte() == s2.ReadByte())); ) {
+                                    ;
+                                }
+                                if ((s1.Position == s1.Length)) {
+                                    return type;
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        if ((s1 != null)) {
+                            s1.Close();
+                        }
+                        if ((s2 != null)) {
+                            s2.Close();
+                        }
+                    }
+                }
+                xs.Add(dsSchema);
+                return type;
+            }
+        }
+        
+        /// <summary>
+        ///Represents the strongly named DataTable class.
+        ///</summary>
+        [global::System.Serializable()]
+        [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
+        public partial class TransacContextDataTable : global::System.Data.TypedTableBase<TransacContextRow> {
+            
+            private global::System.Data.DataColumn columnContextID;
+            
+            private global::System.Data.DataColumn columnGroupingLabel;
+            
+            private global::System.Data.DataColumn columnCodeAndName;
+            
+            private global::System.Data.DataColumn columnParentGroupingID;
+            
+            private global::System.Data.DataColumn columnConvenienceOrderNum;
+            
+            private global::System.Data.DataColumn columnGraphColor;
+            
+            private global::System.Data.DataColumn columnConvenienceOrder;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public TransacContextDataTable() {
+                this.TableName = "TransacContext";
+                this.BeginInit();
+                this.InitClass();
+                this.EndInit();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            internal TransacContextDataTable(global::System.Data.DataTable table) {
+                this.TableName = table.TableName;
+                if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
+                    this.CaseSensitive = table.CaseSensitive;
+                }
+                if ((table.Locale.ToString() != table.DataSet.Locale.ToString())) {
+                    this.Locale = table.Locale;
+                }
+                if ((table.Namespace != table.DataSet.Namespace)) {
+                    this.Namespace = table.Namespace;
+                }
+                this.Prefix = table.Prefix;
+                this.MinimumCapacity = table.MinimumCapacity;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected TransacContextDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+                    base(info, context) {
+                this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ContextIDColumn {
+                get {
+                    return this.columnContextID;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn GroupingLabelColumn {
+                get {
+                    return this.columnGroupingLabel;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn CodeAndNameColumn {
+                get {
+                    return this.columnCodeAndName;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ParentGroupingIDColumn {
+                get {
+                    return this.columnParentGroupingID;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ConvenienceOrderNumColumn {
+                get {
+                    return this.columnConvenienceOrderNum;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn GraphColorColumn {
+                get {
+                    return this.columnGraphColor;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ConvenienceOrderColumn {
+                get {
+                    return this.columnConvenienceOrder;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [global::System.ComponentModel.Browsable(false)]
+            public int Count {
+                get {
+                    return this.Rows.Count;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public TransacContextRow this[int index] {
+                get {
+                    return ((TransacContextRow)(this.Rows[index]));
+                }
+            }
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public event TransacContextRowChangeEventHandler TransacContextRowChanging;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public event TransacContextRowChangeEventHandler TransacContextRowChanged;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public event TransacContextRowChangeEventHandler TransacContextRowDeleting;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public event TransacContextRowChangeEventHandler TransacContextRowDeleted;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void AddTransacContextRow(TransacContextRow row) {
+                this.Rows.Add(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public TransacContextRow AddTransacContextRow(string ContextID, string GroupingLabel, string CodeAndName, string ParentGroupingID, byte ConvenienceOrderNum, string GraphColor, string ConvenienceOrder) {
+                TransacContextRow rowTransacContextRow = ((TransacContextRow)(this.NewRow()));
+                object[] columnValuesArray = new object[] {
+                        ContextID,
+                        GroupingLabel,
+                        CodeAndName,
+                        ParentGroupingID,
+                        ConvenienceOrderNum,
+                        GraphColor,
+                        ConvenienceOrder};
+                rowTransacContextRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowTransacContextRow);
+                return rowTransacContextRow;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public TransacContextRow FindByContextID(string ContextID) {
+                return ((TransacContextRow)(this.Rows.Find(new object[] {
+                            ContextID})));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public override global::System.Data.DataTable Clone() {
+                TransacContextDataTable cln = ((TransacContextDataTable)(base.Clone()));
+                cln.InitVars();
+                return cln;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override global::System.Data.DataTable CreateInstance() {
+                return new TransacContextDataTable();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            internal void InitVars() {
+                this.columnContextID = base.Columns["ContextID"];
+                this.columnGroupingLabel = base.Columns["GroupingLabel"];
+                this.columnCodeAndName = base.Columns["CodeAndName"];
+                this.columnParentGroupingID = base.Columns["ParentGroupingID"];
+                this.columnConvenienceOrderNum = base.Columns["ConvenienceOrderNum"];
+                this.columnGraphColor = base.Columns["GraphColor"];
+                this.columnConvenienceOrder = base.Columns["ConvenienceOrder"];
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            private void InitClass() {
+                this.columnContextID = new global::System.Data.DataColumn("ContextID", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnContextID);
+                this.columnGroupingLabel = new global::System.Data.DataColumn("GroupingLabel", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGroupingLabel);
+                this.columnCodeAndName = new global::System.Data.DataColumn("CodeAndName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodeAndName);
+                this.columnParentGroupingID = new global::System.Data.DataColumn("ParentGroupingID", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnParentGroupingID);
+                this.columnConvenienceOrderNum = new global::System.Data.DataColumn("ConvenienceOrderNum", typeof(byte), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnConvenienceOrderNum);
+                this.columnGraphColor = new global::System.Data.DataColumn("GraphColor", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGraphColor);
+                this.columnConvenienceOrder = new global::System.Data.DataColumn("ConvenienceOrder", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnConvenienceOrder);
+                this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
+                                this.columnContextID}, true));
+                this.columnContextID.AllowDBNull = false;
+                this.columnContextID.Unique = true;
+                this.columnContextID.MaxLength = 8;
+                this.columnGroupingLabel.MaxLength = 250;
+                this.columnCodeAndName.ReadOnly = true;
+                this.columnCodeAndName.MaxLength = 259;
+                this.columnParentGroupingID.MaxLength = 8;
+                this.columnGraphColor.MaxLength = 50;
+                this.columnConvenienceOrder.ReadOnly = true;
+                this.columnConvenienceOrder.MaxLength = 4000;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public TransacContextRow NewTransacContextRow() {
+                return ((TransacContextRow)(this.NewRow()));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
+                return new TransacContextRow(builder);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override global::System.Type GetRowType() {
+                return typeof(TransacContextRow);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanged(e);
+                if ((this.TransacContextRowChanged != null)) {
+                    this.TransacContextRowChanged(this, new TransacContextRowChangeEvent(((TransacContextRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanging(e);
+                if ((this.TransacContextRowChanging != null)) {
+                    this.TransacContextRowChanging(this, new TransacContextRowChangeEvent(((TransacContextRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleted(e);
+                if ((this.TransacContextRowDeleted != null)) {
+                    this.TransacContextRowDeleted(this, new TransacContextRowChangeEvent(((TransacContextRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleting(e);
+                if ((this.TransacContextRowDeleting != null)) {
+                    this.TransacContextRowDeleting(this, new TransacContextRowChangeEvent(((TransacContextRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void RemoveTransacContextRow(TransacContextRow row) {
+                this.Rows.Remove(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
+                global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
+                global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
+                MainDataSet ds = new MainDataSet();
+                global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema";
+                any1.MinOccurs = new decimal(0);
+                any1.MaxOccurs = decimal.MaxValue;
+                any1.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any1);
+                global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                any2.MinOccurs = new decimal(1);
+                any2.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any2);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute1.Name = "namespace";
+                attribute1.FixedValue = ds.Namespace;
+                type.Attributes.Add(attribute1);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute2.Name = "tableTypeName";
+                attribute2.FixedValue = "TransacContextDataTable";
                 type.Attributes.Add(attribute2);
                 type.Particle = sequence;
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
@@ -9499,6 +9992,22 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string TrContext {
+                get {
+                    try {
+                        return ((string)(this[this.tableTransac.TrContextColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TrContext\' in table \'Transac\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTransac.TrContextColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public TransacTypeRow TransacTypeRow {
                 get {
                     return ((TransacTypeRow)(this.GetParentRow(this.Table.ParentRelations["FK_Budget_BudgetTypeGroupings"])));
@@ -9649,6 +10158,18 @@ namespace Budget {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetRefundNotesNull() {
                 this[this.tableTransac.RefundNotesColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsTrContextNull() {
+                return this.IsNull(this.tableTransac.TrContextColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetTrContextNull() {
+                this[this.tableTransac.TrContextColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -10185,6 +10706,38 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string TrContext {
+                get {
+                    try {
+                        return ((string)(this[this.tableViewBudgetWithMonthly.TrContextColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TrContext\' in table \'ViewBudgetWithMonthly\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableViewBudgetWithMonthly.TrContextColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string AccountType {
+                get {
+                    try {
+                        return ((string)(this[this.tableViewBudgetWithMonthly.AccountTypeColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'AccountType\' in table \'ViewBudgetWithMonthly\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableViewBudgetWithMonthly.AccountTypeColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsAmountNull() {
                 return this.IsNull(this.tableViewBudgetWithMonthly.AmountColumn);
             }
@@ -10313,6 +10866,30 @@ namespace Budget {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetAmountRefundAdjustedNormalizedNull() {
                 this[this.tableViewBudgetWithMonthly.AmountRefundAdjustedNormalizedColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsTrContextNull() {
+                return this.IsNull(this.tableViewBudgetWithMonthly.TrContextColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetTrContextNull() {
+                this[this.tableViewBudgetWithMonthly.TrContextColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsAccountTypeNull() {
+                return this.IsNull(this.tableViewBudgetWithMonthly.AccountTypeColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetAccountTypeNull() {
+                this[this.tableViewBudgetWithMonthly.AccountTypeColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -10945,6 +11522,22 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string TrContext {
+                get {
+                    try {
+                        return ((string)(this[this.tableTransacTypePattern.TrContextColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TrContext\' in table \'TransacTypePattern\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTransacTypePattern.TrContextColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public TransacTypeRow TransacTypeRow {
                 get {
                     return ((TransacTypeRow)(this.GetParentRow(this.Table.ParentRelations["FK_BudgetTypePattern_BudgetTypeGroupings"])));
@@ -10964,6 +11557,18 @@ namespace Budget {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetTrTypeNull() {
                 this[this.tableTransacTypePattern.TrTypeColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsTrContextNull() {
+                return this.IsNull(this.tableTransacTypePattern.TrContextColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetTrContextNull() {
+                this[this.tableTransacTypePattern.TrContextColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -11467,6 +12072,38 @@ namespace Budget {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string TrContext {
+                get {
+                    try {
+                        return ((string)(this[this.tableViewBudget.TrContextColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TrContext\' in table \'ViewBudget\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableViewBudget.TrContextColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string ContextGrouping {
+                get {
+                    try {
+                        return ((string)(this[this.tableViewBudget.ContextGroupingColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ContextGrouping\' in table \'ViewBudget\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableViewBudget.ContextGroupingColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsAmountNull() {
                 return this.IsNull(this.tableViewBudget.AmountColumn);
             }
@@ -11619,6 +12256,224 @@ namespace Budget {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetMonthWithMBOffsetNull() {
                 this[this.tableViewBudget.MonthWithMBOffsetColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsTrContextNull() {
+                return this.IsNull(this.tableViewBudget.TrContextColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetTrContextNull() {
+                this[this.tableViewBudget.TrContextColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsContextGroupingNull() {
+                return this.IsNull(this.tableViewBudget.ContextGroupingColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetContextGroupingNull() {
+                this[this.tableViewBudget.ContextGroupingColumn] = global::System.Convert.DBNull;
+            }
+        }
+        
+        /// <summary>
+        ///Represents strongly named DataRow class.
+        ///</summary>
+        public partial class TransacContextRow : global::System.Data.DataRow {
+            
+            private TransacContextDataTable tableTransacContext;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            internal TransacContextRow(global::System.Data.DataRowBuilder rb) : 
+                    base(rb) {
+                this.tableTransacContext = ((TransacContextDataTable)(this.Table));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string ContextID {
+                get {
+                    return ((string)(this[this.tableTransacContext.ContextIDColumn]));
+                }
+                set {
+                    this[this.tableTransacContext.ContextIDColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string GroupingLabel {
+                get {
+                    try {
+                        return ((string)(this[this.tableTransacContext.GroupingLabelColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'GroupingLabel\' in table \'TransacContext\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTransacContext.GroupingLabelColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string CodeAndName {
+                get {
+                    try {
+                        return ((string)(this[this.tableTransacContext.CodeAndNameColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodeAndName\' in table \'TransacContext\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTransacContext.CodeAndNameColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string ParentGroupingID {
+                get {
+                    try {
+                        return ((string)(this[this.tableTransacContext.ParentGroupingIDColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ParentGroupingID\' in table \'TransacContext\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTransacContext.ParentGroupingIDColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public byte ConvenienceOrderNum {
+                get {
+                    try {
+                        return ((byte)(this[this.tableTransacContext.ConvenienceOrderNumColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ConvenienceOrderNum\' in table \'TransacContext\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTransacContext.ConvenienceOrderNumColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string GraphColor {
+                get {
+                    try {
+                        return ((string)(this[this.tableTransacContext.GraphColorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'GraphColor\' in table \'TransacContext\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTransacContext.GraphColorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string ConvenienceOrder {
+                get {
+                    try {
+                        return ((string)(this[this.tableTransacContext.ConvenienceOrderColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ConvenienceOrder\' in table \'TransacContext\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTransacContext.ConvenienceOrderColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsGroupingLabelNull() {
+                return this.IsNull(this.tableTransacContext.GroupingLabelColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetGroupingLabelNull() {
+                this[this.tableTransacContext.GroupingLabelColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsCodeAndNameNull() {
+                return this.IsNull(this.tableTransacContext.CodeAndNameColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetCodeAndNameNull() {
+                this[this.tableTransacContext.CodeAndNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsParentGroupingIDNull() {
+                return this.IsNull(this.tableTransacContext.ParentGroupingIDColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetParentGroupingIDNull() {
+                this[this.tableTransacContext.ParentGroupingIDColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsConvenienceOrderNumNull() {
+                return this.IsNull(this.tableTransacContext.ConvenienceOrderNumColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetConvenienceOrderNumNull() {
+                this[this.tableTransacContext.ConvenienceOrderNumColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsGraphColorNull() {
+                return this.IsNull(this.tableTransacContext.GraphColorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetGraphColorNull() {
+                this[this.tableTransacContext.GraphColorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsConvenienceOrderNull() {
+                return this.IsNull(this.tableTransacContext.ConvenienceOrderColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetConvenienceOrderNull() {
+                this[this.tableTransacContext.ConvenienceOrderColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -12416,6 +13271,40 @@ namespace Budget {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public ViewBudgetRow Row {
+                get {
+                    return this.eventRow;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataRowAction Action {
+                get {
+                    return this.eventAction;
+                }
+            }
+        }
+        
+        /// <summary>
+        ///Row event argument class
+        ///</summary>
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        public class TransacContextRowChangeEvent : global::System.EventArgs {
+            
+            private TransacContextRow eventRow;
+            
+            private global::System.Data.DataRowAction eventAction;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public TransacContextRowChangeEvent(TransacContextRow row, global::System.Data.DataRowAction action) {
+                this.eventRow = row;
+                this.eventAction = action;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public TransacContextRow Row {
                 get {
                     return this.eventRow;
                 }
@@ -16921,10 +17810,11 @@ SELECT FormatCode, FormatColumns, CreditsAreNegative, FileExtension FROM SourceF
             tableMapping.ColumnMappings.Add("RefundID", "RefundID");
             tableMapping.ColumnMappings.Add("RefundNotes", "RefundNotes");
             tableMapping.ColumnMappings.Add("AcctTransfer", "AcctTransfer");
+            tableMapping.ColumnMappings.Add("TrContext", "TrContext");
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
-            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [Transac] WHERE (([ID] = @Original_ID) AND ([TrDate] = @Original_TrDate) AND ((@IsNull_Descrip = 1 AND [Descrip] IS NULL) OR ([Descrip] = @Original_Descrip)) AND ([Account] = @Original_Account) AND ((@IsNull_TrType = 1 AND [TrType] IS NULL) OR ([TrType] = @Original_TrType)) AND ((@IsNull_TrCode = 1 AND [TrCode] IS NULL) OR ([TrCode] = @Original_TrCode)) AND ((@IsNull_Amount = 1 AND [Amount] IS NULL) OR ([Amount] = @Original_Amount)) AND ((@IsNull_Balance = 1 AND [Balance] IS NULL) OR ([Balance] = @Original_Balance)) AND ((@IsNull_Descrip2 = 1 AND [Descrip2] IS NULL) OR ([Descrip2] = @Original_Descrip2)) AND ([BalanceIsCalculated] = @Original_BalanceIsCalculated) AND ((@IsNull_DescripFromVendor = 1 AND [DescripFromVendor] IS NULL) OR ([DescripFromVendor] = @Original_DescripFromVendor)) AND ((@IsNull_CardTransDate = 1 AND [CardTransDate] IS NULL) OR ([CardTransDate] = @Original_CardTransDate)) AND ((@IsNull_RefundID = 1 AND [RefundID] IS NULL) OR ([RefundID] = @Original_RefundID)) AND ((@IsNull_RefundNotes = 1 AND [RefundNotes] IS NULL) OR ([RefundNotes] = @Original_RefundNotes)) AND ([AcctTransfer] = @Original_AcctTransfer))";
+            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [Transac] WHERE (([ID] = @Original_ID) AND ([TrDate] = @Original_TrDate) AND ((@IsNull_Descrip = 1 AND [Descrip] IS NULL) OR ([Descrip] = @Original_Descrip)) AND ([Account] = @Original_Account) AND ((@IsNull_TrType = 1 AND [TrType] IS NULL) OR ([TrType] = @Original_TrType)) AND ((@IsNull_TrCode = 1 AND [TrCode] IS NULL) OR ([TrCode] = @Original_TrCode)) AND ((@IsNull_Amount = 1 AND [Amount] IS NULL) OR ([Amount] = @Original_Amount)) AND ((@IsNull_Balance = 1 AND [Balance] IS NULL) OR ([Balance] = @Original_Balance)) AND ((@IsNull_Descrip2 = 1 AND [Descrip2] IS NULL) OR ([Descrip2] = @Original_Descrip2)) AND ([BalanceIsCalculated] = @Original_BalanceIsCalculated) AND ((@IsNull_DescripFromVendor = 1 AND [DescripFromVendor] IS NULL) OR ([DescripFromVendor] = @Original_DescripFromVendor)) AND ((@IsNull_CardTransDate = 1 AND [CardTransDate] IS NULL) OR ([CardTransDate] = @Original_CardTransDate)) AND ((@IsNull_RefundID = 1 AND [RefundID] IS NULL) OR ([RefundID] = @Original_RefundID)) AND ((@IsNull_RefundNotes = 1 AND [RefundNotes] IS NULL) OR ([RefundNotes] = @Original_RefundNotes)) AND ([AcctTransfer] = @Original_AcctTransfer) AND ((@IsNull_TrContext = 1 AND [TrContext] IS NULL) OR ([TrContext] = @Original_TrContext)))";
             this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
             global::Microsoft.Data.SqlClient.SqlParameter param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@Original_ID";
@@ -17136,10 +18026,27 @@ SELECT FormatCode, FormatColumns, CreditsAreNegative, FileExtension FROM SourceF
             param.SourceColumn = "AcctTransfer";
             param.SourceVersion = global::System.Data.DataRowVersion.Original;
             this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_TrContext";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_TrContext";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.DeleteCommand.Parameters.Add(param);
             this._adapter.InsertCommand = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = @"INSERT INTO [Transac] ([TrDate], [Descrip], [Account], [TrType], [TrCode], [Amount], [Balance], [Comment], [Descrip2], [BalanceIsCalculated], [DescripFromVendor], [CardTransDate], [RefundID], [RefundNotes], [AcctTransfer]) VALUES (@TrDate, @Descrip, @Account, @TrType, @TrCode, @Amount, @Balance, @Comment, @Descrip2, @BalanceIsCalculated, @DescripFromVendor, @CardTransDate, @RefundID, @RefundNotes, @AcctTransfer);
-SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, Descrip2, BalanceIsCalculated, DescripFromVendor, CardTransDate, RefundID, RefundNotes, AcctTransfer FROM Transac WHERE (ID = SCOPE_IDENTITY())";
+            this._adapter.InsertCommand.CommandText = @"INSERT INTO [Transac] ([TrDate], [Descrip], [Account], [TrType], [TrCode], [Amount], [Balance], [Comment], [Descrip2], [BalanceIsCalculated], [DescripFromVendor], [CardTransDate], [RefundID], [RefundNotes], [AcctTransfer], [TrContext]) VALUES (@TrDate, @Descrip, @Account, @TrType, @TrCode, @Amount, @Balance, @Comment, @Descrip2, @BalanceIsCalculated, @DescripFromVendor, @CardTransDate, @RefundID, @RefundNotes, @AcctTransfer, @TrContext);
+SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, Descrip2, BalanceIsCalculated, DescripFromVendor, CardTransDate, RefundID, RefundNotes, AcctTransfer, TrContext FROM Transac WHERE (ID = SCOPE_IDENTITY())";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
             param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@TrDate";
@@ -17246,6 +18153,13 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
             param.IsNullable = true;
             param.SourceColumn = "AcctTransfer";
             this._adapter.InsertCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@TrContext";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
+            this._adapter.InsertCommand.Parameters.Add(param);
             this._adapter.UpdateCommand = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
             this._adapter.UpdateCommand.CommandText = "UPDATE [Transac] SET [TrDate] = @TrDate, [Descrip] = @Descrip, [Account] = @Accou" +
@@ -17253,24 +18167,25 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
                 "ance, [Comment] = @Comment, [Descrip2] = @Descrip2, [BalanceIsCalculated] = @Bal" +
                 "anceIsCalculated, [DescripFromVendor] = @DescripFromVendor, [CardTransDate] = @C" +
                 "ardTransDate, [RefundID] = @RefundID, [RefundNotes] = @RefundNotes, [AcctTransfe" +
-                "r] = @AcctTransfer WHERE (([ID] = @Original_ID) AND ([TrDate] = @Original_TrDate" +
-                ") AND ((@IsNull_Descrip = 1 AND [Descrip] IS NULL) OR ([Descrip] = @Original_Des" +
-                "crip)) AND ([Account] = @Original_Account) AND ((@IsNull_TrType = 1 AND [TrType]" +
-                " IS NULL) OR ([TrType] = @Original_TrType)) AND ((@IsNull_TrCode = 1 AND [TrCode" +
-                "] IS NULL) OR ([TrCode] = @Original_TrCode)) AND ((@IsNull_Amount = 1 AND [Amoun" +
-                "t] IS NULL) OR ([Amount] = @Original_Amount)) AND ((@IsNull_Balance = 1 AND [Bal" +
-                "ance] IS NULL) OR ([Balance] = @Original_Balance)) AND ((@IsNull_Descrip2 = 1 AN" +
-                "D [Descrip2] IS NULL) OR ([Descrip2] = @Original_Descrip2)) AND ([BalanceIsCalcu" +
-                "lated] = @Original_BalanceIsCalculated) AND ((@IsNull_DescripFromVendor = 1 AND " +
-                "[DescripFromVendor] IS NULL) OR ([DescripFromVendor] = @Original_DescripFromVend" +
-                "or)) AND ((@IsNull_CardTransDate = 1 AND [CardTransDate] IS NULL) OR ([CardTrans" +
-                "Date] = @Original_CardTransDate)) AND ((@IsNull_RefundID = 1 AND [RefundID] IS N" +
-                "ULL) OR ([RefundID] = @Original_RefundID)) AND ((@IsNull_RefundNotes = 1 AND [Re" +
-                "fundNotes] IS NULL) OR ([RefundNotes] = @Original_RefundNotes)) AND ([AcctTransf" +
-                "er] = @Original_AcctTransfer));\r\nSELECT ID, TrDate, Descrip, Account, TrType, Tr" +
-                "Code, Amount, Balance, Comment, Descrip2, BalanceIsCalculated, DescripFromVendor" +
-                ", CardTransDate, RefundID, RefundNotes, AcctTransfer FROM Transac WHERE (ID = @I" +
-                "D)";
+                "r] = @AcctTransfer, [TrContext] = @TrContext WHERE (([ID] = @Original_ID) AND ([" +
+                "TrDate] = @Original_TrDate) AND ((@IsNull_Descrip = 1 AND [Descrip] IS NULL) OR " +
+                "([Descrip] = @Original_Descrip)) AND ([Account] = @Original_Account) AND ((@IsNu" +
+                "ll_TrType = 1 AND [TrType] IS NULL) OR ([TrType] = @Original_TrType)) AND ((@IsN" +
+                "ull_TrCode = 1 AND [TrCode] IS NULL) OR ([TrCode] = @Original_TrCode)) AND ((@Is" +
+                "Null_Amount = 1 AND [Amount] IS NULL) OR ([Amount] = @Original_Amount)) AND ((@I" +
+                "sNull_Balance = 1 AND [Balance] IS NULL) OR ([Balance] = @Original_Balance)) AND" +
+                " ((@IsNull_Descrip2 = 1 AND [Descrip2] IS NULL) OR ([Descrip2] = @Original_Descr" +
+                "ip2)) AND ([BalanceIsCalculated] = @Original_BalanceIsCalculated) AND ((@IsNull_" +
+                "DescripFromVendor = 1 AND [DescripFromVendor] IS NULL) OR ([DescripFromVendor] =" +
+                " @Original_DescripFromVendor)) AND ((@IsNull_CardTransDate = 1 AND [CardTransDat" +
+                "e] IS NULL) OR ([CardTransDate] = @Original_CardTransDate)) AND ((@IsNull_Refund" +
+                "ID = 1 AND [RefundID] IS NULL) OR ([RefundID] = @Original_RefundID)) AND ((@IsNu" +
+                "ll_RefundNotes = 1 AND [RefundNotes] IS NULL) OR ([RefundNotes] = @Original_Refu" +
+                "ndNotes)) AND ([AcctTransfer] = @Original_AcctTransfer) AND ((@IsNull_TrContext " +
+                "= 1 AND [TrContext] IS NULL) OR ([TrContext] = @Original_TrContext)));\r\nSELECT I" +
+                "D, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, Descrip2," +
+                " BalanceIsCalculated, DescripFromVendor, CardTransDate, RefundID, RefundNotes, A" +
+                "cctTransfer, TrContext FROM Transac WHERE (ID = @ID)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
             param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@TrDate";
@@ -17376,6 +18291,13 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
             param.SqlDbType = global::System.Data.SqlDbType.Bit;
             param.IsNullable = true;
             param.SourceColumn = "AcctTransfer";
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@TrContext";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
             this._adapter.UpdateCommand.Parameters.Add(param);
             param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@Original_ID";
@@ -17588,6 +18510,23 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
             param.SourceVersion = global::System.Data.DataRowVersion.Original;
             this._adapter.UpdateCommand.Parameters.Add(param);
             param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_TrContext";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_TrContext";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@ID";
             param.DbType = global::System.Data.DbType.Int32;
             param.SqlDbType = global::System.Data.SqlDbType.Int;
@@ -17610,16 +18549,16 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
             this._commandCollection = new global::Microsoft.Data.SqlClient.SqlCommand[3];
             this._commandCollection[0] = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT        ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comm" +
-                "ent, Descrip2, BalanceIsCalculated, DescripFromVendor, CardTransDate, RefundID, " +
-                "RefundNotes, AcctTransfer\r\nFROM            Transac";
+            this._commandCollection[0].CommandText = "SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, De" +
+                "scrip2, BalanceIsCalculated, DescripFromVendor, CardTransDate, RefundID, RefundN" +
+                "otes, AcctTransfer, TrContext\r\nFROM   Transac";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1] = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._commandCollection[1].Connection = this.Connection;
             this._commandCollection[1].CommandText = "SELECT Account, AcctTransfer, Amount, Balance, BalanceIsCalculated, CardTransDate" +
                 ", Comment, Descrip, Descrip2, DescripFromVendor, ID, RefundID, RefundNotes, TrCo" +
-                "de, TrDate, TrType FROM Transac WHERE (Account = @AccountCode) ORDER BY TrDate, " +
-                "ID";
+                "de, TrContext, TrDate, TrType FROM Transac WHERE (Account = @AccountCode) ORDER " +
+                "BY TrDate, ID";
             this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
             global::Microsoft.Data.SqlClient.SqlParameter param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@AccountCode";
@@ -17631,7 +18570,7 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
             this._commandCollection[1].Parameters.Add(param);
             this._commandCollection[2] = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._commandCollection[2].Connection = this.Connection;
-            this._commandCollection[2].CommandText = @"SELECT Account, AcctTransfer, Amount, Balance, BalanceIsCalculated, CardTransDate, Comment, Descrip, Descrip2, DescripFromVendor, ID, RefundID, RefundNotes, TrCode, TrDate, TrType FROM Transac WHERE (TrType IS NULL) AND (AcctTransfer = 0) ORDER BY TrDate, ID";
+            this._commandCollection[2].CommandText = @"SELECT Account, AcctTransfer, Amount, Balance, BalanceIsCalculated, CardTransDate, Comment, Descrip, Descrip2, DescripFromVendor, ID, RefundID, RefundNotes, TrCode, TrContext, TrDate, TrType FROM Transac WHERE (TrType IS NULL) AND (AcctTransfer = 0) ORDER BY TrDate, ID";
             this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
         }
         
@@ -17713,7 +18652,23 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Delete, true)]
-        public virtual int Delete(int Original_ID, System.DateTime Original_TrDate, string Original_Descrip, string Original_Account, string Original_TrType, string Original_TrCode, global::System.Nullable<decimal> Original_Amount, global::System.Nullable<decimal> Original_Balance, string Original_Descrip2, bool Original_BalanceIsCalculated, string Original_DescripFromVendor, global::System.Nullable<global::System.DateTime> Original_CardTransDate, global::System.Nullable<int> Original_RefundID, string Original_RefundNotes, bool Original_AcctTransfer) {
+        public virtual int Delete(
+                    int Original_ID, 
+                    System.DateTime Original_TrDate, 
+                    string Original_Descrip, 
+                    string Original_Account, 
+                    string Original_TrType, 
+                    string Original_TrCode, 
+                    global::System.Nullable<decimal> Original_Amount, 
+                    global::System.Nullable<decimal> Original_Balance, 
+                    string Original_Descrip2, 
+                    bool Original_BalanceIsCalculated, 
+                    string Original_DescripFromVendor, 
+                    global::System.Nullable<global::System.DateTime> Original_CardTransDate, 
+                    global::System.Nullable<int> Original_RefundID, 
+                    string Original_RefundNotes, 
+                    bool Original_AcctTransfer, 
+                    string Original_TrContext) {
             this.Adapter.DeleteCommand.Parameters[0].Value = ((int)(Original_ID));
             this.Adapter.DeleteCommand.Parameters[1].Value = ((System.DateTime)(Original_TrDate));
             if ((Original_Descrip == null)) {
@@ -17804,6 +18759,14 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
                 this.Adapter.DeleteCommand.Parameters[23].Value = ((string)(Original_RefundNotes));
             }
             this.Adapter.DeleteCommand.Parameters[24].Value = ((bool)(Original_AcctTransfer));
+            if ((Original_TrContext == null)) {
+                this.Adapter.DeleteCommand.Parameters[25].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[26].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[25].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[26].Value = ((string)(Original_TrContext));
+            }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.DeleteCommand.Connection.State;
             if (((this.Adapter.DeleteCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -17824,7 +18787,23 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, true)]
-        public virtual int Insert(System.DateTime TrDate, string Descrip, string Account, string TrType, string TrCode, global::System.Nullable<decimal> Amount, global::System.Nullable<decimal> Balance, string Comment, string Descrip2, bool BalanceIsCalculated, string DescripFromVendor, global::System.Nullable<global::System.DateTime> CardTransDate, global::System.Nullable<int> RefundID, string RefundNotes, bool AcctTransfer) {
+        public virtual int Insert(
+                    System.DateTime TrDate, 
+                    string Descrip, 
+                    string Account, 
+                    string TrType, 
+                    string TrCode, 
+                    global::System.Nullable<decimal> Amount, 
+                    global::System.Nullable<decimal> Balance, 
+                    string Comment, 
+                    string Descrip2, 
+                    bool BalanceIsCalculated, 
+                    string DescripFromVendor, 
+                    global::System.Nullable<global::System.DateTime> CardTransDate, 
+                    global::System.Nullable<int> RefundID, 
+                    string RefundNotes, 
+                    bool AcctTransfer, 
+                    string TrContext) {
             this.Adapter.InsertCommand.Parameters[0].Value = ((System.DateTime)(TrDate));
             if ((Descrip == null)) {
                 this.Adapter.InsertCommand.Parameters[1].Value = global::System.DBNull.Value;
@@ -17900,6 +18879,12 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
                 this.Adapter.InsertCommand.Parameters[13].Value = ((string)(RefundNotes));
             }
             this.Adapter.InsertCommand.Parameters[14].Value = ((bool)(AcctTransfer));
+            if ((TrContext == null)) {
+                this.Adapter.InsertCommand.Parameters[15].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[15].Value = ((string)(TrContext));
+            }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.InsertCommand.Connection.State;
             if (((this.Adapter.InsertCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -17936,6 +18921,7 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
                     global::System.Nullable<int> RefundID, 
                     string RefundNotes, 
                     bool AcctTransfer, 
+                    string TrContext, 
                     int Original_ID, 
                     System.DateTime Original_TrDate, 
                     string Original_Descrip, 
@@ -17951,6 +18937,7 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
                     global::System.Nullable<int> Original_RefundID, 
                     string Original_RefundNotes, 
                     bool Original_AcctTransfer, 
+                    string Original_TrContext, 
                     int ID) {
             this.Adapter.UpdateCommand.Parameters[0].Value = ((System.DateTime)(TrDate));
             if ((Descrip == null)) {
@@ -18027,97 +19014,111 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
                 this.Adapter.UpdateCommand.Parameters[13].Value = ((string)(RefundNotes));
             }
             this.Adapter.UpdateCommand.Parameters[14].Value = ((bool)(AcctTransfer));
-            this.Adapter.UpdateCommand.Parameters[15].Value = ((int)(Original_ID));
-            this.Adapter.UpdateCommand.Parameters[16].Value = ((System.DateTime)(Original_TrDate));
-            if ((Original_Descrip == null)) {
-                this.Adapter.UpdateCommand.Parameters[17].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[18].Value = global::System.DBNull.Value;
+            if ((TrContext == null)) {
+                this.Adapter.UpdateCommand.Parameters[15].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[17].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[18].Value = ((string)(Original_Descrip));
+                this.Adapter.UpdateCommand.Parameters[15].Value = ((string)(TrContext));
+            }
+            this.Adapter.UpdateCommand.Parameters[16].Value = ((int)(Original_ID));
+            this.Adapter.UpdateCommand.Parameters[17].Value = ((System.DateTime)(Original_TrDate));
+            if ((Original_Descrip == null)) {
+                this.Adapter.UpdateCommand.Parameters[18].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[19].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[18].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[19].Value = ((string)(Original_Descrip));
             }
             if ((Original_Account == null)) {
                 throw new global::System.ArgumentNullException("Original_Account");
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[19].Value = ((string)(Original_Account));
+                this.Adapter.UpdateCommand.Parameters[20].Value = ((string)(Original_Account));
             }
             if ((Original_TrType == null)) {
-                this.Adapter.UpdateCommand.Parameters[20].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[21].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[21].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[22].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[20].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[21].Value = ((string)(Original_TrType));
+                this.Adapter.UpdateCommand.Parameters[21].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[22].Value = ((string)(Original_TrType));
             }
             if ((Original_TrCode == null)) {
-                this.Adapter.UpdateCommand.Parameters[22].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[23].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[23].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[24].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[22].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[23].Value = ((string)(Original_TrCode));
+                this.Adapter.UpdateCommand.Parameters[23].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[24].Value = ((string)(Original_TrCode));
             }
             if ((Original_Amount.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[24].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[25].Value = ((decimal)(Original_Amount.Value));
+                this.Adapter.UpdateCommand.Parameters[25].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[26].Value = ((decimal)(Original_Amount.Value));
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[24].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[25].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[25].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[26].Value = global::System.DBNull.Value;
             }
             if ((Original_Balance.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[26].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[27].Value = ((decimal)(Original_Balance.Value));
+                this.Adapter.UpdateCommand.Parameters[27].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[28].Value = ((decimal)(Original_Balance.Value));
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[26].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[27].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[27].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[28].Value = global::System.DBNull.Value;
             }
             if ((Original_Descrip2 == null)) {
-                this.Adapter.UpdateCommand.Parameters[28].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[29].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[29].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[30].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[28].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[29].Value = ((string)(Original_Descrip2));
+                this.Adapter.UpdateCommand.Parameters[29].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[30].Value = ((string)(Original_Descrip2));
             }
-            this.Adapter.UpdateCommand.Parameters[30].Value = ((bool)(Original_BalanceIsCalculated));
+            this.Adapter.UpdateCommand.Parameters[31].Value = ((bool)(Original_BalanceIsCalculated));
             if ((Original_DescripFromVendor == null)) {
-                this.Adapter.UpdateCommand.Parameters[31].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[32].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[32].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[33].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[31].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[32].Value = ((string)(Original_DescripFromVendor));
+                this.Adapter.UpdateCommand.Parameters[32].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[33].Value = ((string)(Original_DescripFromVendor));
             }
             if ((Original_CardTransDate.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[33].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[34].Value = ((System.DateTime)(Original_CardTransDate.Value));
+                this.Adapter.UpdateCommand.Parameters[34].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[35].Value = ((System.DateTime)(Original_CardTransDate.Value));
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[33].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[34].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[34].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[35].Value = global::System.DBNull.Value;
             }
             if ((Original_RefundID.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[35].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[36].Value = ((int)(Original_RefundID.Value));
+                this.Adapter.UpdateCommand.Parameters[36].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[37].Value = ((int)(Original_RefundID.Value));
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[35].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[36].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[36].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[37].Value = global::System.DBNull.Value;
             }
             if ((Original_RefundNotes == null)) {
-                this.Adapter.UpdateCommand.Parameters[37].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[38].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[38].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[39].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[37].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[38].Value = ((string)(Original_RefundNotes));
+                this.Adapter.UpdateCommand.Parameters[38].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[39].Value = ((string)(Original_RefundNotes));
             }
-            this.Adapter.UpdateCommand.Parameters[39].Value = ((bool)(Original_AcctTransfer));
-            this.Adapter.UpdateCommand.Parameters[40].Value = ((int)(ID));
+            this.Adapter.UpdateCommand.Parameters[40].Value = ((bool)(Original_AcctTransfer));
+            if ((Original_TrContext == null)) {
+                this.Adapter.UpdateCommand.Parameters[41].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[42].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[41].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[42].Value = ((string)(Original_TrContext));
+            }
+            this.Adapter.UpdateCommand.Parameters[43].Value = ((int)(ID));
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.UpdateCommand.Connection.State;
             if (((this.Adapter.UpdateCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -18154,6 +19155,7 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
                     global::System.Nullable<int> RefundID, 
                     string RefundNotes, 
                     bool AcctTransfer, 
+                    string TrContext, 
                     int Original_ID, 
                     System.DateTime Original_TrDate, 
                     string Original_Descrip, 
@@ -18168,8 +19170,9 @@ SELECT ID, TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, D
                     global::System.Nullable<global::System.DateTime> Original_CardTransDate, 
                     global::System.Nullable<int> Original_RefundID, 
                     string Original_RefundNotes, 
-                    bool Original_AcctTransfer) {
-            return this.Update(TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, Descrip2, BalanceIsCalculated, DescripFromVendor, CardTransDate, RefundID, RefundNotes, AcctTransfer, Original_ID, Original_TrDate, Original_Descrip, Original_Account, Original_TrType, Original_TrCode, Original_Amount, Original_Balance, Original_Descrip2, Original_BalanceIsCalculated, Original_DescripFromVendor, Original_CardTransDate, Original_RefundID, Original_RefundNotes, Original_AcctTransfer, Original_ID);
+                    bool Original_AcctTransfer, 
+                    string Original_TrContext) {
+            return this.Update(TrDate, Descrip, Account, TrType, TrCode, Amount, Balance, Comment, Descrip2, BalanceIsCalculated, DescripFromVendor, CardTransDate, RefundID, RefundNotes, AcctTransfer, TrContext, Original_ID, Original_TrDate, Original_Descrip, Original_Account, Original_TrType, Original_TrCode, Original_Amount, Original_Balance, Original_Descrip2, Original_BalanceIsCalculated, Original_DescripFromVendor, Original_CardTransDate, Original_RefundID, Original_RefundNotes, Original_AcctTransfer, Original_TrContext, Original_ID);
         }
     }
     
@@ -19396,6 +20399,8 @@ SELECT AccountID, AccountName, SourceFileLocation, DefaultFormatAutoEntry, Defau
             tableMapping.ColumnMappings.Add("IsInvestment", "IsInvestment");
             tableMapping.ColumnMappings.Add("AmountRefundAdjusted", "AmountRefundAdjusted");
             tableMapping.ColumnMappings.Add("AmountRefundAdjustedNormalized", "AmountRefundAdjustedNormalized");
+            tableMapping.ColumnMappings.Add("TrContext", "TrContext");
+            tableMapping.ColumnMappings.Add("AccountType", "AccountType");
             this._adapter.TableMappings.Add(tableMapping);
         }
         
@@ -19412,13 +20417,14 @@ SELECT AccountID, AccountName, SourceFileLocation, DefaultFormatAutoEntry, Defau
             this._commandCollection = new global::Microsoft.Data.SqlClient.SqlCommand[2];
             this._commandCollection[0] = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT        TrDate, Amount, AmountNormalized, TrType, GroupingKey, Descrip, Acc" +
-                "ount, TrCode, MonthWithMBOffset, AccountOwner, IsInvestment, AmountRefundAdjuste" +
-                "d, AmountRefundAdjustedNormalized\r\nFROM            ViewBudgetWithMonthly";
+            this._commandCollection[0].CommandText = "SELECT TrDate, Amount, AmountNormalized, TrType, GroupingKey, Descrip, Account, T" +
+                "rCode, MonthWithMBOffset, AccountOwner, IsInvestment, AmountRefundAdjusted, Amou" +
+                "ntRefundAdjustedNormalized, TrContext, AccountType\r\nFROM   ViewBudgetWithMonthly" +
+                "";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1] = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._commandCollection[1].Connection = this.Connection;
-            this._commandCollection[1].CommandText = @"SELECT Account, AccountOwner, Amount, AmountNormalized, AmountRefundAdjusted, AmountRefundAdjustedNormalized, Descrip, GroupingKey, IsInvestment, MonthWithMBOffset, TrCode, TrDate, TrType FROM ViewBudgetWithMonthly WHERE (MonthWithMBOffset = @Month) AND (GroupingKey = @GroupingKey) AND (AccountOwner = @AccountOwner) AND (IsInvestment = @IsInvestment)";
+            this._commandCollection[1].CommandText = @"SELECT Account, AccountOwner, AccountType, Amount, AmountNormalized, AmountRefundAdjusted, AmountRefundAdjustedNormalized, Descrip, GroupingKey, IsInvestment, MonthWithMBOffset, TrCode, TrContext, TrDate, TrType FROM ViewBudgetWithMonthly WHERE (MonthWithMBOffset = @Month) AND (GroupingKey = @GroupingKey) AND (AccountOwner = @AccountOwner) AND (IsInvestment = @IsInvestment)";
             this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
             global::Microsoft.Data.SqlClient.SqlParameter param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@Month";
@@ -20711,12 +21717,11 @@ SELECT        '' AS TRTypeID, '' AS GroupingLabel, '' AS CodeAndName, '' AS Pare
             tableMapping.ColumnMappings.Add("Pattern", "Pattern");
             tableMapping.ColumnMappings.Add("TrType", "TrType");
             tableMapping.ColumnMappings.Add("ForAcctTransfer", "ForAcctTransfer");
+            tableMapping.ColumnMappings.Add("TrContext", "TrContext");
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
-            this._adapter.DeleteCommand.CommandText = "DELETE FROM [TransacTypePattern] WHERE (([ID] = @Original_ID) AND ((@IsNull_TrTyp" +
-                "e = 1 AND [TrType] IS NULL) OR ([TrType] = @Original_TrType)) AND ([ForAcctTrans" +
-                "fer] = @Original_ForAcctTransfer))";
+            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [TransacTypePattern] WHERE (([ID] = @Original_ID) AND ((@IsNull_TrType = 1 AND [TrType] IS NULL) OR ([TrType] = @Original_TrType)) AND ([ForAcctTransfer] = @Original_ForAcctTransfer) AND ((@IsNull_TrContext = 1 AND [TrContext] IS NULL) OR ([TrContext] = @Original_TrContext)))";
             this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
             global::Microsoft.Data.SqlClient.SqlParameter param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@Original_ID";
@@ -20751,11 +21756,29 @@ SELECT        '' AS TRTypeID, '' AS GroupingLabel, '' AS CodeAndName, '' AS Pare
             param.SourceColumn = "ForAcctTransfer";
             param.SourceVersion = global::System.Data.DataRowVersion.Original;
             this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_TrContext";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_TrContext";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.DeleteCommand.Parameters.Add(param);
             this._adapter.InsertCommand = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = "INSERT INTO [TransacTypePattern] ([Pattern], [TrType], [ForAcctTransfer]) VALUES " +
-                "(@Pattern, @TrType, @ForAcctTransfer);\r\nSELECT ID, Pattern, TrType, ForAcctTrans" +
-                "fer FROM TransacTypePattern WHERE (ID = SCOPE_IDENTITY())";
+            this._adapter.InsertCommand.CommandText = "INSERT INTO [TransacTypePattern] ([Pattern], [TrType], [ForAcctTransfer], [TrCont" +
+                "ext]) VALUES (@Pattern, @TrType, @ForAcctTransfer, @TrContext);\r\nSELECT ID, Patt" +
+                "ern, TrType, ForAcctTransfer, TrContext FROM TransacTypePattern WHERE (ID = SCOP" +
+                "E_IDENTITY())";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
             param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@Pattern";
@@ -20778,10 +21801,17 @@ SELECT        '' AS TRTypeID, '' AS GroupingLabel, '' AS CodeAndName, '' AS Pare
             param.IsNullable = true;
             param.SourceColumn = "ForAcctTransfer";
             this._adapter.InsertCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@TrContext";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
+            this._adapter.InsertCommand.Parameters.Add(param);
             this._adapter.UpdateCommand = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
-            this._adapter.UpdateCommand.CommandText = @"UPDATE [TransacTypePattern] SET [Pattern] = @Pattern, [TrType] = @TrType, [ForAcctTransfer] = @ForAcctTransfer WHERE (([ID] = @Original_ID) AND ((@IsNull_TrType = 1 AND [TrType] IS NULL) OR ([TrType] = @Original_TrType)) AND ([ForAcctTransfer] = @Original_ForAcctTransfer));
-SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = @ID)";
+            this._adapter.UpdateCommand.CommandText = @"UPDATE [TransacTypePattern] SET [Pattern] = @Pattern, [TrType] = @TrType, [ForAcctTransfer] = @ForAcctTransfer, [TrContext] = @TrContext WHERE (([ID] = @Original_ID) AND ((@IsNull_TrType = 1 AND [TrType] IS NULL) OR ([TrType] = @Original_TrType)) AND ([ForAcctTransfer] = @Original_ForAcctTransfer) AND ((@IsNull_TrContext = 1 AND [TrContext] IS NULL) OR ([TrContext] = @Original_TrContext)));
+SELECT ID, Pattern, TrType, ForAcctTransfer, TrContext FROM TransacTypePattern WHERE (ID = @ID)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
             param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@Pattern";
@@ -20803,6 +21833,13 @@ SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = 
             param.SqlDbType = global::System.Data.SqlDbType.Bit;
             param.IsNullable = true;
             param.SourceColumn = "ForAcctTransfer";
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@TrContext";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
             this._adapter.UpdateCommand.Parameters.Add(param);
             param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@Original_ID";
@@ -20838,6 +21875,23 @@ SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = 
             param.SourceVersion = global::System.Data.DataRowVersion.Original;
             this._adapter.UpdateCommand.Parameters.Add(param);
             param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_TrContext";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_TrContext";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "TrContext";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@ID";
             param.DbType = global::System.Data.DbType.Int32;
             param.SqlDbType = global::System.Data.SqlDbType.Int;
@@ -20860,8 +21914,8 @@ SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = 
             this._commandCollection = new global::Microsoft.Data.SqlClient.SqlCommand[1];
             this._commandCollection[0] = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT        ID, Pattern, TrType, ForAcctTransfer\r\nFROM            TransacTypePa" +
-                "ttern";
+            this._commandCollection[0].CommandText = "SELECT ID, Pattern, TrType, ForAcctTransfer, TrContext\r\nFROM   TransacTypePattern" +
+                "";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
         }
         
@@ -20911,7 +21965,7 @@ SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = 
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Delete, true)]
-        public virtual int Delete(int Original_ID, string Original_TrType, bool Original_ForAcctTransfer) {
+        public virtual int Delete(int Original_ID, string Original_TrType, bool Original_ForAcctTransfer, string Original_TrContext) {
             this.Adapter.DeleteCommand.Parameters[0].Value = ((int)(Original_ID));
             if ((Original_TrType == null)) {
                 this.Adapter.DeleteCommand.Parameters[1].Value = ((object)(1));
@@ -20922,6 +21976,14 @@ SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = 
                 this.Adapter.DeleteCommand.Parameters[2].Value = ((string)(Original_TrType));
             }
             this.Adapter.DeleteCommand.Parameters[3].Value = ((bool)(Original_ForAcctTransfer));
+            if ((Original_TrContext == null)) {
+                this.Adapter.DeleteCommand.Parameters[4].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[5].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[4].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[5].Value = ((string)(Original_TrContext));
+            }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.DeleteCommand.Connection.State;
             if (((this.Adapter.DeleteCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -20942,7 +22004,7 @@ SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = 
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, true)]
-        public virtual int Insert(string Pattern, string TrType, bool ForAcctTransfer) {
+        public virtual int Insert(string Pattern, string TrType, bool ForAcctTransfer, string TrContext) {
             if ((Pattern == null)) {
                 throw new global::System.ArgumentNullException("Pattern");
             }
@@ -20956,6 +22018,12 @@ SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = 
                 this.Adapter.InsertCommand.Parameters[1].Value = ((string)(TrType));
             }
             this.Adapter.InsertCommand.Parameters[2].Value = ((bool)(ForAcctTransfer));
+            if ((TrContext == null)) {
+                this.Adapter.InsertCommand.Parameters[3].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[3].Value = ((string)(TrContext));
+            }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.InsertCommand.Connection.State;
             if (((this.Adapter.InsertCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -20976,7 +22044,7 @@ SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = 
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
-        public virtual int Update(string Pattern, string TrType, bool ForAcctTransfer, int Original_ID, string Original_TrType, bool Original_ForAcctTransfer, int ID) {
+        public virtual int Update(string Pattern, string TrType, bool ForAcctTransfer, string TrContext, int Original_ID, string Original_TrType, bool Original_ForAcctTransfer, string Original_TrContext, int ID) {
             if ((Pattern == null)) {
                 throw new global::System.ArgumentNullException("Pattern");
             }
@@ -20990,17 +22058,31 @@ SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = 
                 this.Adapter.UpdateCommand.Parameters[1].Value = ((string)(TrType));
             }
             this.Adapter.UpdateCommand.Parameters[2].Value = ((bool)(ForAcctTransfer));
-            this.Adapter.UpdateCommand.Parameters[3].Value = ((int)(Original_ID));
-            if ((Original_TrType == null)) {
-                this.Adapter.UpdateCommand.Parameters[4].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[5].Value = global::System.DBNull.Value;
+            if ((TrContext == null)) {
+                this.Adapter.UpdateCommand.Parameters[3].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[4].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[5].Value = ((string)(Original_TrType));
+                this.Adapter.UpdateCommand.Parameters[3].Value = ((string)(TrContext));
             }
-            this.Adapter.UpdateCommand.Parameters[6].Value = ((bool)(Original_ForAcctTransfer));
-            this.Adapter.UpdateCommand.Parameters[7].Value = ((int)(ID));
+            this.Adapter.UpdateCommand.Parameters[4].Value = ((int)(Original_ID));
+            if ((Original_TrType == null)) {
+                this.Adapter.UpdateCommand.Parameters[5].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[6].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[5].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[6].Value = ((string)(Original_TrType));
+            }
+            this.Adapter.UpdateCommand.Parameters[7].Value = ((bool)(Original_ForAcctTransfer));
+            if ((Original_TrContext == null)) {
+                this.Adapter.UpdateCommand.Parameters[8].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[9].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[8].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[9].Value = ((string)(Original_TrContext));
+            }
+            this.Adapter.UpdateCommand.Parameters[10].Value = ((int)(ID));
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.UpdateCommand.Connection.State;
             if (((this.Adapter.UpdateCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -21021,8 +22103,8 @@ SELECT ID, Pattern, TrType, ForAcctTransfer FROM TransacTypePattern WHERE (ID = 
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
-        public virtual int Update(string Pattern, string TrType, bool ForAcctTransfer, int Original_ID, string Original_TrType, bool Original_ForAcctTransfer) {
-            return this.Update(Pattern, TrType, ForAcctTransfer, Original_ID, Original_TrType, Original_ForAcctTransfer, Original_ID);
+        public virtual int Update(string Pattern, string TrType, bool ForAcctTransfer, string TrContext, int Original_ID, string Original_TrType, bool Original_ForAcctTransfer, string Original_TrContext) {
+            return this.Update(Pattern, TrType, ForAcctTransfer, TrContext, Original_ID, Original_TrType, Original_ForAcctTransfer, Original_TrContext, Original_ID);
         }
     }
     
@@ -21774,6 +22856,8 @@ SELECT RefundID, Notes, RefundName FROM Refund WHERE (RefundID = @RefundID)";
             tableMapping.ColumnMappings.Add("IsIncome", "IsIncome");
             tableMapping.ColumnMappings.Add("AcctTransfer", "AcctTransfer");
             tableMapping.ColumnMappings.Add("MonthWithMBOffset", "MonthWithMBOffset");
+            tableMapping.ColumnMappings.Add("TrContext", "TrContext");
+            tableMapping.ColumnMappings.Add("ContextGrouping", "ContextGrouping");
             this._adapter.TableMappings.Add(tableMapping);
         }
         
@@ -21790,16 +22874,12 @@ SELECT RefundID, Notes, RefundName FROM Refund WHERE (RefundID = @RefundID)";
             this._commandCollection = new global::Microsoft.Data.SqlClient.SqlCommand[2];
             this._commandCollection[0] = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT ID, TrDate, Amount, AmountNormalized, AmountRefundAdjusted, AmountRefundAd" +
-                "justedNormalized, TrType, Grouping, Descrip, Account, TrCode, Balance, Comment, " +
-                "Descrip2, IsIncome, AcctTransfer, MonthWithMBOffset\r\nFROM   ViewBudget";
+            this._commandCollection[0].CommandText = @"SELECT ID, TrDate, Amount, AmountNormalized, AmountRefundAdjusted, AmountRefundAdjustedNormalized, TrType, Grouping, Descrip, Account, TrCode, Balance, Comment, Descrip2, IsIncome, AcctTransfer, MonthWithMBOffset, TrContext, ContextGrouping
+FROM   ViewBudget";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1] = new global::Microsoft.Data.SqlClient.SqlCommand();
             this._commandCollection[1].Connection = this.Connection;
-            this._commandCollection[1].CommandText = @"SELECT ID, TrDate, Amount, AmountNormalized, AmountRefundAdjusted, AmountRefundAdjustedNormalized, TrType, Grouping, Descrip, Account, TrCode, Balance, Comment, Descrip2, IsIncome, AcctTransfer, MonthWithMBOffset
-FROM   ViewBudget
-WHERE (TrType = @TrType)
-ORDER BY TrDate, ID";
+            this._commandCollection[1].CommandText = @"SELECT Account, AcctTransfer, Amount, AmountNormalized, AmountRefundAdjusted, AmountRefundAdjustedNormalized, Balance, Comment, ContextGrouping, Descrip, Descrip2, Grouping, ID, IsIncome, MonthWithMBOffset, TrCode, TrContext, TrDate, TrType FROM ViewBudget WHERE (TrType = @TrType) ORDER BY TrDate, ID";
             this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
             global::Microsoft.Data.SqlClient.SqlParameter param = new global::Microsoft.Data.SqlClient.SqlParameter();
             param.ParameterName = "@TrType";
@@ -21845,6 +22925,759 @@ ORDER BY TrDate, ID";
     }
     
     /// <summary>
+    ///Represents the connection and commands used to retrieve and save data.
+    ///</summary>
+    [global::System.ComponentModel.DesignerCategoryAttribute("code")]
+    [global::System.ComponentModel.ToolboxItem(true)]
+    [global::System.ComponentModel.DataObjectAttribute(true)]
+    [global::System.ComponentModel.DesignerAttribute("Microsoft.VSDesigner.DataSource.Design.TableAdapterDesigner, Microsoft.VSDesigner" +
+        ", Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a")]
+    [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+    public partial class TransacContextTableAdapter : global::System.ComponentModel.Component {
+        
+        private global::Microsoft.Data.SqlClient.SqlDataAdapter _adapter;
+        
+        private global::Microsoft.Data.SqlClient.SqlConnection _connection;
+        
+        private global::Microsoft.Data.SqlClient.SqlTransaction _transaction;
+        
+        private global::Microsoft.Data.SqlClient.SqlCommand[] _commandCollection;
+        
+        private bool _clearBeforeFill;
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        public TransacContextTableAdapter() {
+            this.ClearBeforeFill = true;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        protected internal global::Microsoft.Data.SqlClient.SqlDataAdapter Adapter {
+            get {
+                if ((this._adapter == null)) {
+                    this.InitAdapter();
+                }
+                return this._adapter;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        internal global::Microsoft.Data.SqlClient.SqlConnection Connection {
+            get {
+                if ((this._connection == null)) {
+                    this.InitConnection();
+                }
+                return this._connection;
+            }
+            set {
+                this._connection = value;
+                if ((this.Adapter.InsertCommand != null)) {
+                    this.Adapter.InsertCommand.Connection = value;
+                }
+                if ((this.Adapter.DeleteCommand != null)) {
+                    this.Adapter.DeleteCommand.Connection = value;
+                }
+                if ((this.Adapter.UpdateCommand != null)) {
+                    this.Adapter.UpdateCommand.Connection = value;
+                }
+                for (int i = 0; (i < this.CommandCollection.Length); i = (i + 1)) {
+                    if ((this.CommandCollection[i] != null)) {
+                        ((global::Microsoft.Data.SqlClient.SqlCommand)(this.CommandCollection[i])).Connection = value;
+                    }
+                }
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        internal global::Microsoft.Data.SqlClient.SqlTransaction Transaction {
+            get {
+                return this._transaction;
+            }
+            set {
+                this._transaction = value;
+                for (int i = 0; (i < this.CommandCollection.Length); i = (i + 1)) {
+                    this.CommandCollection[i].Transaction = this._transaction;
+                }
+                if (((this.Adapter != null) 
+                            && (this.Adapter.DeleteCommand != null))) {
+                    this.Adapter.DeleteCommand.Transaction = this._transaction;
+                }
+                if (((this.Adapter != null) 
+                            && (this.Adapter.InsertCommand != null))) {
+                    this.Adapter.InsertCommand.Transaction = this._transaction;
+                }
+                if (((this.Adapter != null) 
+                            && (this.Adapter.UpdateCommand != null))) {
+                    this.Adapter.UpdateCommand.Transaction = this._transaction;
+                }
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        protected global::Microsoft.Data.SqlClient.SqlCommand[] CommandCollection {
+            get {
+                if ((this._commandCollection == null)) {
+                    this.InitCommandCollection();
+                }
+                return this._commandCollection;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        public bool ClearBeforeFill {
+            get {
+                return this._clearBeforeFill;
+            }
+            set {
+                this._clearBeforeFill = value;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        private void InitAdapter() {
+            this._adapter = new global::Microsoft.Data.SqlClient.SqlDataAdapter();
+            global::System.Data.Common.DataTableMapping tableMapping = new global::System.Data.Common.DataTableMapping();
+            tableMapping.SourceTable = "Table";
+            tableMapping.DataSetTable = "TransacContext";
+            tableMapping.ColumnMappings.Add("ContextID", "ContextID");
+            tableMapping.ColumnMappings.Add("GroupingLabel", "GroupingLabel");
+            tableMapping.ColumnMappings.Add("CodeAndName", "CodeAndName");
+            tableMapping.ColumnMappings.Add("ParentGroupingID", "ParentGroupingID");
+            tableMapping.ColumnMappings.Add("ConvenienceOrderNum", "ConvenienceOrderNum");
+            tableMapping.ColumnMappings.Add("GraphColor", "GraphColor");
+            tableMapping.ColumnMappings.Add("ConvenienceOrder", "ConvenienceOrder");
+            this._adapter.TableMappings.Add(tableMapping);
+            this._adapter.DeleteCommand = new global::Microsoft.Data.SqlClient.SqlCommand();
+            this._adapter.DeleteCommand.Connection = this.Connection;
+            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [TransacContext] WHERE (([ContextID] = @Original_ContextID) AND ((@IsNull_GroupingLabel = 1 AND [GroupingLabel] IS NULL) OR ([GroupingLabel] = @Original_GroupingLabel)) AND ((@IsNull_CodeAndName = 1 AND [CodeAndName] IS NULL) OR ([CodeAndName] = @Original_CodeAndName)) AND ((@IsNull_ParentGroupingID = 1 AND [ParentGroupingID] IS NULL) OR ([ParentGroupingID] = @Original_ParentGroupingID)) AND ((@IsNull_ConvenienceOrderNum = 1 AND [ConvenienceOrderNum] IS NULL) OR ([ConvenienceOrderNum] = @Original_ConvenienceOrderNum)) AND ((@IsNull_GraphColor = 1 AND [GraphColor] IS NULL) OR ([GraphColor] = @Original_GraphColor)) AND ((@IsNull_ConvenienceOrder = 1 AND [ConvenienceOrder] IS NULL) OR ([ConvenienceOrder] = @Original_ConvenienceOrder)))";
+            this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
+            global::Microsoft.Data.SqlClient.SqlParameter param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_ContextID";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "ContextID";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_GroupingLabel";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "GroupingLabel";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_GroupingLabel";
+            param.DbType = global::System.Data.DbType.AnsiString;
+            param.SqlDbType = global::System.Data.SqlDbType.VarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "GroupingLabel";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_CodeAndName";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "CodeAndName";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_CodeAndName";
+            param.DbType = global::System.Data.DbType.AnsiString;
+            param.SqlDbType = global::System.Data.SqlDbType.VarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "CodeAndName";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_ParentGroupingID";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "ParentGroupingID";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_ParentGroupingID";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "ParentGroupingID";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_ConvenienceOrderNum";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "ConvenienceOrderNum";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_ConvenienceOrderNum";
+            param.DbType = global::System.Data.DbType.Byte;
+            param.SqlDbType = global::System.Data.SqlDbType.TinyInt;
+            param.IsNullable = true;
+            param.SourceColumn = "ConvenienceOrderNum";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_GraphColor";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "GraphColor";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_GraphColor";
+            param.DbType = global::System.Data.DbType.AnsiString;
+            param.SqlDbType = global::System.Data.SqlDbType.VarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "GraphColor";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_ConvenienceOrder";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "ConvenienceOrder";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_ConvenienceOrder";
+            param.SqlDbType = global::System.Data.SqlDbType.NVarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "ConvenienceOrder";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.DeleteCommand.Parameters.Add(param);
+            this._adapter.InsertCommand = new global::Microsoft.Data.SqlClient.SqlCommand();
+            this._adapter.InsertCommand.Connection = this.Connection;
+            this._adapter.InsertCommand.CommandText = @"INSERT INTO [TransacContext] ([ContextID], [GroupingLabel], [ParentGroupingID], [ConvenienceOrderNum], [GraphColor]) VALUES (@ContextID, @GroupingLabel, @ParentGroupingID, @ConvenienceOrderNum, @GraphColor);
+SELECT ContextID, GroupingLabel, CodeAndName, ParentGroupingID, ConvenienceOrderNum, GraphColor, ConvenienceOrder FROM TransacContext WHERE (ContextID = @ContextID)";
+            this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@ContextID";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "ContextID";
+            this._adapter.InsertCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@GroupingLabel";
+            param.DbType = global::System.Data.DbType.AnsiString;
+            param.SqlDbType = global::System.Data.SqlDbType.VarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "GroupingLabel";
+            this._adapter.InsertCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@ParentGroupingID";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "ParentGroupingID";
+            this._adapter.InsertCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@ConvenienceOrderNum";
+            param.DbType = global::System.Data.DbType.Byte;
+            param.SqlDbType = global::System.Data.SqlDbType.TinyInt;
+            param.IsNullable = true;
+            param.SourceColumn = "ConvenienceOrderNum";
+            this._adapter.InsertCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@GraphColor";
+            param.DbType = global::System.Data.DbType.AnsiString;
+            param.SqlDbType = global::System.Data.SqlDbType.VarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "GraphColor";
+            this._adapter.InsertCommand.Parameters.Add(param);
+            this._adapter.UpdateCommand = new global::Microsoft.Data.SqlClient.SqlCommand();
+            this._adapter.UpdateCommand.Connection = this.Connection;
+            this._adapter.UpdateCommand.CommandText = @"UPDATE [TransacContext] SET [ContextID] = @ContextID, [GroupingLabel] = @GroupingLabel, [ParentGroupingID] = @ParentGroupingID, [ConvenienceOrderNum] = @ConvenienceOrderNum, [GraphColor] = @GraphColor WHERE (([ContextID] = @Original_ContextID) AND ((@IsNull_GroupingLabel = 1 AND [GroupingLabel] IS NULL) OR ([GroupingLabel] = @Original_GroupingLabel)) AND ((@IsNull_CodeAndName = 1 AND [CodeAndName] IS NULL) OR ([CodeAndName] = @Original_CodeAndName)) AND ((@IsNull_ParentGroupingID = 1 AND [ParentGroupingID] IS NULL) OR ([ParentGroupingID] = @Original_ParentGroupingID)) AND ((@IsNull_ConvenienceOrderNum = 1 AND [ConvenienceOrderNum] IS NULL) OR ([ConvenienceOrderNum] = @Original_ConvenienceOrderNum)) AND ((@IsNull_GraphColor = 1 AND [GraphColor] IS NULL) OR ([GraphColor] = @Original_GraphColor)) AND ((@IsNull_ConvenienceOrder = 1 AND [ConvenienceOrder] IS NULL) OR ([ConvenienceOrder] = @Original_ConvenienceOrder)));
+SELECT ContextID, GroupingLabel, CodeAndName, ParentGroupingID, ConvenienceOrderNum, GraphColor, ConvenienceOrder FROM TransacContext WHERE (ContextID = @ContextID)";
+            this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@ContextID";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "ContextID";
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@GroupingLabel";
+            param.DbType = global::System.Data.DbType.AnsiString;
+            param.SqlDbType = global::System.Data.SqlDbType.VarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "GroupingLabel";
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@ParentGroupingID";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "ParentGroupingID";
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@ConvenienceOrderNum";
+            param.DbType = global::System.Data.DbType.Byte;
+            param.SqlDbType = global::System.Data.SqlDbType.TinyInt;
+            param.IsNullable = true;
+            param.SourceColumn = "ConvenienceOrderNum";
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@GraphColor";
+            param.DbType = global::System.Data.DbType.AnsiString;
+            param.SqlDbType = global::System.Data.SqlDbType.VarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "GraphColor";
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_ContextID";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "ContextID";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_GroupingLabel";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "GroupingLabel";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_GroupingLabel";
+            param.DbType = global::System.Data.DbType.AnsiString;
+            param.SqlDbType = global::System.Data.SqlDbType.VarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "GroupingLabel";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_CodeAndName";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "CodeAndName";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_CodeAndName";
+            param.DbType = global::System.Data.DbType.AnsiString;
+            param.SqlDbType = global::System.Data.SqlDbType.VarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "CodeAndName";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_ParentGroupingID";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "ParentGroupingID";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_ParentGroupingID";
+            param.DbType = global::System.Data.DbType.AnsiStringFixedLength;
+            param.SqlDbType = global::System.Data.SqlDbType.Char;
+            param.IsNullable = true;
+            param.SourceColumn = "ParentGroupingID";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_ConvenienceOrderNum";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "ConvenienceOrderNum";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_ConvenienceOrderNum";
+            param.DbType = global::System.Data.DbType.Byte;
+            param.SqlDbType = global::System.Data.SqlDbType.TinyInt;
+            param.IsNullable = true;
+            param.SourceColumn = "ConvenienceOrderNum";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_GraphColor";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "GraphColor";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_GraphColor";
+            param.DbType = global::System.Data.DbType.AnsiString;
+            param.SqlDbType = global::System.Data.SqlDbType.VarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "GraphColor";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@IsNull_ConvenienceOrder";
+            param.DbType = global::System.Data.DbType.Int32;
+            param.SqlDbType = global::System.Data.SqlDbType.Int;
+            param.IsNullable = true;
+            param.SourceColumn = "ConvenienceOrder";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            param.SourceColumnNullMapping = true;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+            param = new global::Microsoft.Data.SqlClient.SqlParameter();
+            param.ParameterName = "@Original_ConvenienceOrder";
+            param.SqlDbType = global::System.Data.SqlDbType.NVarChar;
+            param.IsNullable = true;
+            param.SourceColumn = "ConvenienceOrder";
+            param.SourceVersion = global::System.Data.DataRowVersion.Original;
+            this._adapter.UpdateCommand.Parameters.Add(param);
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        private void InitConnection() {
+            this._connection = new global::Microsoft.Data.SqlClient.SqlConnection();
+            this._connection.ConnectionString = global::Budget.Properties.Settings.Default.BudgetConnectionString;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        private void InitCommandCollection() {
+            this._commandCollection = new global::Microsoft.Data.SqlClient.SqlCommand[2];
+            this._commandCollection[0] = new global::Microsoft.Data.SqlClient.SqlCommand();
+            this._commandCollection[0].Connection = this.Connection;
+            this._commandCollection[0].CommandText = "SELECT ContextID, GroupingLabel, CodeAndName, ParentGroupingID, ConvenienceOrderN" +
+                "um, GraphColor, ConvenienceOrder\r\nFROM   TransacContext";
+            this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[1] = new global::Microsoft.Data.SqlClient.SqlCommand();
+            this._commandCollection[1].Connection = this.Connection;
+            this._commandCollection[1].CommandText = @"SELECT ContextID, GroupingLabel, CodeAndName, ParentGroupingID, ConvenienceOrderNum, GraphColor, ConvenienceOrder
+FROM   TransacContext
+UNION
+SELECT        '' AS ContextID, '' AS GroupingLabel, '' AS CodeAndName, '' AS ParentGroupingID, NULL AS ConvenienceOrderNum, NULL AS GraphColor, NULL AS ConvenienceOrder";
+            this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, true)]
+        public virtual int Fill(MainDataSet.TransacContextDataTable dataTable) {
+            this.Adapter.SelectCommand = this.CommandCollection[0];
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int FillWithNullRow(MainDataSet.TransacContextDataTable dataTable) {
+            this.Adapter.SelectCommand = this.CommandCollection[1];
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        public virtual int Update(MainDataSet.TransacContextDataTable dataTable) {
+            return this.Adapter.Update(dataTable);
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        public virtual int Update(MainDataSet dataSet) {
+            return this.Adapter.Update(dataSet, "TransacContext");
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        public virtual int Update(global::System.Data.DataRow dataRow) {
+            return this.Adapter.Update(new global::System.Data.DataRow[] {
+                        dataRow});
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        public virtual int Update(global::System.Data.DataRow[] dataRows) {
+            return this.Adapter.Update(dataRows);
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Delete, true)]
+        public virtual int Delete(string Original_ContextID, string Original_GroupingLabel, string Original_CodeAndName, string Original_ParentGroupingID, global::System.Nullable<byte> Original_ConvenienceOrderNum, string Original_GraphColor, string Original_ConvenienceOrder) {
+            if ((Original_ContextID == null)) {
+                throw new global::System.ArgumentNullException("Original_ContextID");
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[0].Value = ((string)(Original_ContextID));
+            }
+            if ((Original_GroupingLabel == null)) {
+                this.Adapter.DeleteCommand.Parameters[1].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[2].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[1].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[2].Value = ((string)(Original_GroupingLabel));
+            }
+            if ((Original_CodeAndName == null)) {
+                this.Adapter.DeleteCommand.Parameters[3].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[4].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[3].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[4].Value = ((string)(Original_CodeAndName));
+            }
+            if ((Original_ParentGroupingID == null)) {
+                this.Adapter.DeleteCommand.Parameters[5].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[6].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[5].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[6].Value = ((string)(Original_ParentGroupingID));
+            }
+            if ((Original_ConvenienceOrderNum.HasValue == true)) {
+                this.Adapter.DeleteCommand.Parameters[7].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[8].Value = ((byte)(Original_ConvenienceOrderNum.Value));
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[7].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[8].Value = global::System.DBNull.Value;
+            }
+            if ((Original_GraphColor == null)) {
+                this.Adapter.DeleteCommand.Parameters[9].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[10].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[9].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[10].Value = ((string)(Original_GraphColor));
+            }
+            if ((Original_ConvenienceOrder == null)) {
+                this.Adapter.DeleteCommand.Parameters[11].Value = ((object)(1));
+                this.Adapter.DeleteCommand.Parameters[12].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[11].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[12].Value = ((string)(Original_ConvenienceOrder));
+            }
+            global::System.Data.ConnectionState previousConnectionState = this.Adapter.DeleteCommand.Connection.State;
+            if (((this.Adapter.DeleteCommand.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                this.Adapter.DeleteCommand.Connection.Open();
+            }
+            try {
+                int returnValue = this.Adapter.DeleteCommand.ExecuteNonQuery();
+                return returnValue;
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    this.Adapter.DeleteCommand.Connection.Close();
+                }
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, true)]
+        public virtual int Insert(string ContextID, string GroupingLabel, string ParentGroupingID, global::System.Nullable<byte> ConvenienceOrderNum, string GraphColor) {
+            if ((ContextID == null)) {
+                throw new global::System.ArgumentNullException("ContextID");
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[0].Value = ((string)(ContextID));
+            }
+            if ((GroupingLabel == null)) {
+                this.Adapter.InsertCommand.Parameters[1].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[1].Value = ((string)(GroupingLabel));
+            }
+            if ((ParentGroupingID == null)) {
+                this.Adapter.InsertCommand.Parameters[2].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[2].Value = ((string)(ParentGroupingID));
+            }
+            if ((ConvenienceOrderNum.HasValue == true)) {
+                this.Adapter.InsertCommand.Parameters[3].Value = ((byte)(ConvenienceOrderNum.Value));
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[3].Value = global::System.DBNull.Value;
+            }
+            if ((GraphColor == null)) {
+                this.Adapter.InsertCommand.Parameters[4].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[4].Value = ((string)(GraphColor));
+            }
+            global::System.Data.ConnectionState previousConnectionState = this.Adapter.InsertCommand.Connection.State;
+            if (((this.Adapter.InsertCommand.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                this.Adapter.InsertCommand.Connection.Open();
+            }
+            try {
+                int returnValue = this.Adapter.InsertCommand.ExecuteNonQuery();
+                return returnValue;
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    this.Adapter.InsertCommand.Connection.Close();
+                }
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
+        public virtual int Update(string ContextID, string GroupingLabel, string ParentGroupingID, global::System.Nullable<byte> ConvenienceOrderNum, string GraphColor, string Original_ContextID, string Original_GroupingLabel, string Original_CodeAndName, string Original_ParentGroupingID, global::System.Nullable<byte> Original_ConvenienceOrderNum, string Original_GraphColor, string Original_ConvenienceOrder) {
+            if ((ContextID == null)) {
+                throw new global::System.ArgumentNullException("ContextID");
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[0].Value = ((string)(ContextID));
+            }
+            if ((GroupingLabel == null)) {
+                this.Adapter.UpdateCommand.Parameters[1].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[1].Value = ((string)(GroupingLabel));
+            }
+            if ((ParentGroupingID == null)) {
+                this.Adapter.UpdateCommand.Parameters[2].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[2].Value = ((string)(ParentGroupingID));
+            }
+            if ((ConvenienceOrderNum.HasValue == true)) {
+                this.Adapter.UpdateCommand.Parameters[3].Value = ((byte)(ConvenienceOrderNum.Value));
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[3].Value = global::System.DBNull.Value;
+            }
+            if ((GraphColor == null)) {
+                this.Adapter.UpdateCommand.Parameters[4].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[4].Value = ((string)(GraphColor));
+            }
+            if ((Original_ContextID == null)) {
+                throw new global::System.ArgumentNullException("Original_ContextID");
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[5].Value = ((string)(Original_ContextID));
+            }
+            if ((Original_GroupingLabel == null)) {
+                this.Adapter.UpdateCommand.Parameters[6].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[7].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[6].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[7].Value = ((string)(Original_GroupingLabel));
+            }
+            if ((Original_CodeAndName == null)) {
+                this.Adapter.UpdateCommand.Parameters[8].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[9].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[8].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[9].Value = ((string)(Original_CodeAndName));
+            }
+            if ((Original_ParentGroupingID == null)) {
+                this.Adapter.UpdateCommand.Parameters[10].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[11].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[10].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[11].Value = ((string)(Original_ParentGroupingID));
+            }
+            if ((Original_ConvenienceOrderNum.HasValue == true)) {
+                this.Adapter.UpdateCommand.Parameters[12].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[13].Value = ((byte)(Original_ConvenienceOrderNum.Value));
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[12].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[13].Value = global::System.DBNull.Value;
+            }
+            if ((Original_GraphColor == null)) {
+                this.Adapter.UpdateCommand.Parameters[14].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[15].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[14].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[15].Value = ((string)(Original_GraphColor));
+            }
+            if ((Original_ConvenienceOrder == null)) {
+                this.Adapter.UpdateCommand.Parameters[16].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[17].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[16].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[17].Value = ((string)(Original_ConvenienceOrder));
+            }
+            global::System.Data.ConnectionState previousConnectionState = this.Adapter.UpdateCommand.Connection.State;
+            if (((this.Adapter.UpdateCommand.Connection.State & global::System.Data.ConnectionState.Open) 
+                        != global::System.Data.ConnectionState.Open)) {
+                this.Adapter.UpdateCommand.Connection.Open();
+            }
+            try {
+                int returnValue = this.Adapter.UpdateCommand.ExecuteNonQuery();
+                return returnValue;
+            }
+            finally {
+                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
+                    this.Adapter.UpdateCommand.Connection.Close();
+                }
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
+        public virtual int Update(string GroupingLabel, string ParentGroupingID, global::System.Nullable<byte> ConvenienceOrderNum, string GraphColor, string Original_ContextID, string Original_GroupingLabel, string Original_CodeAndName, string Original_ParentGroupingID, global::System.Nullable<byte> Original_ConvenienceOrderNum, string Original_GraphColor, string Original_ConvenienceOrder) {
+            return this.Update(Original_ContextID, GroupingLabel, ParentGroupingID, ConvenienceOrderNum, GraphColor, Original_ContextID, Original_GroupingLabel, Original_CodeAndName, Original_ParentGroupingID, Original_ConvenienceOrderNum, Original_GraphColor, Original_ConvenienceOrder);
+        }
+    }
+    
+    /// <summary>
     ///TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
     ///</summary>
     [global::System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -21879,6 +23712,8 @@ ORDER BY TrDate, ID";
         private TransacTypePatternTableAdapter _transacTypePatternTableAdapter;
         
         private RefundTableAdapter _refundTableAdapter;
+        
+        private TransacContextTableAdapter _transacContextTableAdapter;
         
         private bool _backupDataSetBeforeUpdate;
         
@@ -22065,6 +23900,20 @@ ORDER BY TrDate, ID";
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.EditorAttribute("Microsoft.VSDesigner.DataSource.Design.TableAdapterManagerPropertyEditor, Microso" +
+            "ft.VSDesigner, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3" +
+            "a", "System.Drawing.Design.UITypeEditor")]
+        public TransacContextTableAdapter TransacContextTableAdapter {
+            get {
+                return this._transacContextTableAdapter;
+            }
+            set {
+                this._transacContextTableAdapter = value;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public bool BackupDataSetBeforeUpdate {
             get {
                 return this._backupDataSetBeforeUpdate;
@@ -22130,6 +23979,10 @@ ORDER BY TrDate, ID";
                             && (this._refundTableAdapter.Connection != null))) {
                     return this._refundTableAdapter.Connection;
                 }
+                if (((this._transacContextTableAdapter != null) 
+                            && (this._transacContextTableAdapter.Connection != null))) {
+                    return this._transacContextTableAdapter.Connection;
+                }
                 return null;
             }
             set {
@@ -22177,6 +24030,9 @@ ORDER BY TrDate, ID";
                     count = (count + 1);
                 }
                 if ((this._refundTableAdapter != null)) {
+                    count = (count + 1);
+                }
+                if ((this._transacContextTableAdapter != null)) {
                     count = (count + 1);
                 }
                 return count;
@@ -22299,6 +24155,15 @@ ORDER BY TrDate, ID";
                     allChangedRows.AddRange(updatedRows);
                 }
             }
+            if ((this._transacContextTableAdapter != null)) {
+                global::System.Data.DataRow[] updatedRows = dataSet.TransacContext.Select(null, null, global::System.Data.DataViewRowState.ModifiedCurrent);
+                updatedRows = this.GetRealUpdatedRows(updatedRows, allAddedRows);
+                if (((updatedRows != null) 
+                            && (0 < updatedRows.Length))) {
+                    result = (result + this._transacContextTableAdapter.Update(updatedRows));
+                    allChangedRows.AddRange(updatedRows);
+                }
+            }
             return result;
         }
         
@@ -22406,6 +24271,14 @@ ORDER BY TrDate, ID";
                     allAddedRows.AddRange(addedRows);
                 }
             }
+            if ((this._transacContextTableAdapter != null)) {
+                global::System.Data.DataRow[] addedRows = dataSet.TransacContext.Select(null, null, global::System.Data.DataViewRowState.Added);
+                if (((addedRows != null) 
+                            && (0 < addedRows.Length))) {
+                    result = (result + this._transacContextTableAdapter.Update(addedRows));
+                    allAddedRows.AddRange(addedRows);
+                }
+            }
             return result;
         }
         
@@ -22416,6 +24289,14 @@ ORDER BY TrDate, ID";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private int UpdateDeletedRows(MainDataSet dataSet, global::System.Collections.Generic.List<global::System.Data.DataRow> allChangedRows) {
             int result = 0;
+            if ((this._transacContextTableAdapter != null)) {
+                global::System.Data.DataRow[] deletedRows = dataSet.TransacContext.Select(null, null, global::System.Data.DataViewRowState.Deleted);
+                if (((deletedRows != null) 
+                            && (0 < deletedRows.Length))) {
+                    result = (result + this._transacContextTableAdapter.Update(deletedRows));
+                    allChangedRows.AddRange(deletedRows);
+                }
+            }
             if ((this._shareQuantityTableAdapter != null)) {
                 global::System.Data.DataRow[] deletedRows = dataSet.ShareQuantity.Select(null, null, global::System.Data.DataViewRowState.Deleted);
                 if (((deletedRows != null) 
@@ -22612,6 +24493,11 @@ ORDER BY TrDate, ID";
                 throw new global::System.ArgumentException("All TableAdapters managed by a TableAdapterManager must use the same connection s" +
                         "tring.");
             }
+            if (((this._transacContextTableAdapter != null) 
+                        && (this.MatchTableAdapterConnection(this._transacContextTableAdapter.Connection) == false))) {
+                throw new global::System.ArgumentException("All TableAdapters managed by a TableAdapterManager must use the same connection s" +
+                        "tring.");
+            }
             global::System.Data.IDbConnection workConnection = this.Connection;
             if ((workConnection == null)) {
                 throw new global::System.ApplicationException("TableAdapterManager contains no connection information. Set each TableAdapterMana" +
@@ -22752,6 +24638,15 @@ ORDER BY TrDate, ID";
                         adaptersWithAcceptChangesDuringUpdate.Add(this._refundTableAdapter.Adapter);
                     }
                 }
+                if ((this._transacContextTableAdapter != null)) {
+                    revertConnections.Add(this._transacContextTableAdapter, this._transacContextTableAdapter.Connection);
+                    this._transacContextTableAdapter.Connection = ((global::Microsoft.Data.SqlClient.SqlConnection)(workConnection));
+                    this._transacContextTableAdapter.Transaction = ((global::Microsoft.Data.SqlClient.SqlTransaction)(workTransaction));
+                    if (this._transacContextTableAdapter.Adapter.AcceptChangesDuringUpdate) {
+                        this._transacContextTableAdapter.Adapter.AcceptChangesDuringUpdate = false;
+                        adaptersWithAcceptChangesDuringUpdate.Add(this._transacContextTableAdapter.Adapter);
+                    }
+                }
                 // 
                 //---- Perform updates -----------
                 //
@@ -22857,6 +24752,10 @@ ORDER BY TrDate, ID";
                 if ((this._refundTableAdapter != null)) {
                     this._refundTableAdapter.Connection = ((global::Microsoft.Data.SqlClient.SqlConnection)(revertConnections[this._refundTableAdapter]));
                     this._refundTableAdapter.Transaction = null;
+                }
+                if ((this._transacContextTableAdapter != null)) {
+                    this._transacContextTableAdapter.Connection = ((global::Microsoft.Data.SqlClient.SqlConnection)(revertConnections[this._transacContextTableAdapter]));
+                    this._transacContextTableAdapter.Transaction = null;
                 }
                 if ((0 < adaptersWithAcceptChangesDuringUpdate.Count)) {
                     global::System.Data.Common.DataAdapter[] adapters = new System.Data.Common.DataAdapter[adaptersWithAcceptChangesDuringUpdate.Count];

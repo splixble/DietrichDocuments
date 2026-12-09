@@ -146,6 +146,9 @@ namespace Budget
         TransacTypeTableAdapter _TransacTypeAdapter = new TransacTypeTableAdapter();
         MainDataSet.TransacTypeDataTable _TransacTypeTable = new MainDataSet.TransacTypeDataTable();
 
+        TransacContextTableAdapter _TransacContextAdapter = new TransacContextTableAdapter();
+        MainDataSet.TransacContextDataTable _TransacContextTable = new MainDataSet.TransacContextDataTable();
+
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
@@ -182,6 +185,10 @@ namespace Budget
             TrTypeComboColumn.ValueMember = "TrTypeID";
             TrTypeComboColumn.DisplayMember = "CodeAndName";
 
+            TrContextComboColumn.DataSource = Program.LookupTableSet.MainDataSet.TransacContext;
+            TrContextComboColumn.ValueMember = "ContextID";
+            TrContextComboColumn.DisplayMember = "CodeAndName";
+
             RefundIDCol.DataSource = Program.LookupTableSet.MainDataSet.Refund;
             RefundIDCol.ValueMember = "RefundID";
             RefundIDCol.DisplayMember = "RefundName";
@@ -191,13 +198,20 @@ namespace Budget
             comboTrType.DataSource = _TransacTypeTable;
             comboTrType.ValueMember = "TrTypeID";
             comboTrType.DisplayMember = "CodeAndName";
-            comboTrType.SelectionChangeCommitted += ComboTrType_SelectionChangeCommitted;
+            comboTrType.SelectionChangeCommitted += Combo_SelectionChangeCommitted;
+
+            // comboTrContext has to contain a null item:
+            _TransacContextAdapter.FillWithNullRow(_TransacContextTable);
+            comboTrContext.DataSource = _TransacContextTable;
+            comboTrContext.ValueMember = "ContextID";
+            comboTrContext.DisplayMember = "CodeAndName";
+            comboTrContext.SelectionChangeCommitted += Combo_SelectionChangeCommitted;
 
             // DIAG only do this if it uses it
             //UpdateAmountNegatedDisplayedValues();
         }
 
-        private void ComboTrType_SelectionChangeCommitted(object sender, EventArgs e)
+        private void Combo_SelectionChangeCommitted(object sender, EventArgs e)
         {
             UpdateTransacFilter();
         }

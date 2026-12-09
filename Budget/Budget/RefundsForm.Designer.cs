@@ -92,7 +92,7 @@
             this.btnSaveTransactions.Name = "btnSaveTransactions";
             this.btnSaveTransactions.Size = new System.Drawing.Size(114, 23);
             this.btnSaveTransactions.TabIndex = 12;
-            this.btnSaveTransactions.Text = "Save Transactions";
+            this.btnSaveTransactions.Text = "Save TransacsByType";
             this.btnSaveTransactions.UseVisualStyleBackColor = false;
             this.btnSaveTransactions.Click += new System.EventHandler(this.btnSaveTransactions_Click);
             // 

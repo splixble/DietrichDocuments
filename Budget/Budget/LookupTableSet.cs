@@ -19,6 +19,7 @@ namespace Budget
         AccountTableAdapter _BudgetAccountAdapter = new AccountTableAdapter();
         FundTableAdapter _FundAdapter = new FundTableAdapter();
         TransacTypeTableAdapter _TransacTypeAdapter = new TransacTypeTableAdapter();
+        TransacContextTableAdapter _TransacContextAdapter = new TransacContextTableAdapter();
         AccountOwnerTableAdapter _AccountOwnerAdapter = new AccountOwnerTableAdapter();
         AccountTypeTableAdapter _AccountTypeAdapter = new AccountTypeTableAdapter();
         RefundTableAdapter _RefundAdapter = new RefundTableAdapter();
@@ -71,6 +72,9 @@ namespace Budget
 
             _TransacTypeAdapter.Connection = Program.DbConnection;
             _TransacTypeAdapter.Fill(_MainDataSet.TransacType);
+
+            _TransacContextAdapter.Connection = Program.DbConnection;
+            _TransacContextAdapter.Fill(_MainDataSet.TransacContext);
 
             _AccountOwnerAdapter.Connection = Program.DbConnection;
             _AccountOwnerAdapter.Fill(_MainDataSet.AccountOwner);

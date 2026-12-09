@@ -20,7 +20,8 @@ namespace Budget
         }
         public static class GroupingType
         {
-            public const string Transactions = "T";
+            public const string TransacsByType = "T";
+            public const string TransacsByContext = "C";
             public const string ExpenseTotal = "E";
             public const string Balance = "B";
         }

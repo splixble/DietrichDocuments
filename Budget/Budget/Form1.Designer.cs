@@ -45,6 +45,8 @@
             this.accountsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.refundsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.monthlyAverageExpensesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.viewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tripsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.splitConInner = new System.Windows.Forms.SplitContainer();
             this.totalsGrid = new Budget.TotalsByGroupingGrid();
             this.splitContainerCharts = new System.Windows.Forms.SplitContainer();
@@ -52,8 +54,6 @@
             this.tvGroupings = new System.Windows.Forms.TreeView();
             this.splitConOuter = new System.Windows.Forms.SplitContainer();
             this.SelectorCtrl = new Budget.TransacListSelector();
-            this.viewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.tripsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitConInner)).BeginInit();
             this.splitConInner.Panel1.SuspendLayout();
@@ -76,10 +76,10 @@
             this.reportViewer1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.reportViewer1.LocalReport.ReportEmbeddedResource = "Budget.ReportMonthly.rdlc";
             this.reportViewer1.Location = new System.Drawing.Point(0, 0);
-            this.reportViewer1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.reportViewer1.Margin = new System.Windows.Forms.Padding(6);
             this.reportViewer1.Name = "reportViewer1";
             this.reportViewer1.ServerReport.BearerToken = null;
-            this.reportViewer1.Size = new System.Drawing.Size(717, 185);
+            this.reportViewer1.Size = new System.Drawing.Size(391, 100);
             this.reportViewer1.TabIndex = 0;
             // 
             // menuStrip1
@@ -109,14 +109,14 @@
             // loadSourceFileToolStripMenuItem
             // 
             this.loadSourceFileToolStripMenuItem.Name = "loadSourceFileToolStripMenuItem";
-            this.loadSourceFileToolStripMenuItem.Size = new System.Drawing.Size(315, 40);
+            this.loadSourceFileToolStripMenuItem.Size = new System.Drawing.Size(282, 40);
             this.loadSourceFileToolStripMenuItem.Text = "Load Source File";
             this.loadSourceFileToolStripMenuItem.Click += new System.EventHandler(this.loadSourceFileToolStripMenuItem_Click);
             // 
             // printPreviewToolStripMenuItem
             // 
             this.printPreviewToolStripMenuItem.Name = "printPreviewToolStripMenuItem";
-            this.printPreviewToolStripMenuItem.Size = new System.Drawing.Size(315, 40);
+            this.printPreviewToolStripMenuItem.Size = new System.Drawing.Size(282, 40);
             this.printPreviewToolStripMenuItem.Text = "Print Preview";
             this.printPreviewToolStripMenuItem.Click += new System.EventHandler(this.printPreviewToolStripMenuItem_Click);
             // 
@@ -191,11 +191,26 @@
             this.monthlyAverageExpensesToolStripMenuItem.Text = "Monthly Average Expenses";
             this.monthlyAverageExpensesToolStripMenuItem.Click += new System.EventHandler(this.monthlyAverageExpensesToolStripMenuItem_Click);
             // 
+            // viewToolStripMenuItem
+            // 
+            this.viewToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tripsToolStripMenuItem});
+            this.viewToolStripMenuItem.Name = "viewToolStripMenuItem";
+            this.viewToolStripMenuItem.Size = new System.Drawing.Size(75, 34);
+            this.viewToolStripMenuItem.Text = "&View";
+            // 
+            // tripsToolStripMenuItem
+            // 
+            this.tripsToolStripMenuItem.Name = "tripsToolStripMenuItem";
+            this.tripsToolStripMenuItem.Size = new System.Drawing.Size(173, 40);
+            this.tripsToolStripMenuItem.Text = "&Trips";
+            this.tripsToolStripMenuItem.Click += new System.EventHandler(this.tripsToolStripMenuItem_Click);
+            // 
             // splitConInner
             // 
             this.splitConInner.Dock = System.Windows.Forms.DockStyle.Fill;
             this.splitConInner.Location = new System.Drawing.Point(0, 0);
-            this.splitConInner.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.splitConInner.Margin = new System.Windows.Forms.Padding(6);
             this.splitConInner.Name = "splitConInner";
             this.splitConInner.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
@@ -219,7 +234,7 @@
             this.totalsGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.totalsGrid.EnableHeadersVisualStyles = false;
             this.totalsGrid.Location = new System.Drawing.Point(0, 0);
-            this.totalsGrid.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.totalsGrid.Margin = new System.Windows.Forms.Padding(6);
             this.totalsGrid.Name = "totalsGrid";
             this.totalsGrid.ReadOnly = true;
             this.totalsGrid.RowHeadersWidth = 72;
@@ -230,7 +245,7 @@
             // 
             this.splitContainerCharts.Dock = System.Windows.Forms.DockStyle.Fill;
             this.splitContainerCharts.Location = new System.Drawing.Point(0, 0);
-            this.splitContainerCharts.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.splitContainerCharts.Margin = new System.Windows.Forms.Padding(6);
             this.splitContainerCharts.Name = "splitContainerCharts";
             // 
             // splitContainerCharts.Panel1
@@ -258,7 +273,7 @@
             legend2.Name = "Legend1";
             this.chart1.Legends.Add(legend2);
             this.chart1.Location = new System.Drawing.Point(0, 0);
-            this.chart1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.chart1.Margin = new System.Windows.Forms.Padding(6);
             this.chart1.Name = "chart1";
             series2.ChartArea = "ChartArea1";
             series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
@@ -276,7 +291,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tvGroupings.CheckBoxes = true;
             this.tvGroupings.Location = new System.Drawing.Point(0, 242);
-            this.tvGroupings.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.tvGroupings.Margin = new System.Windows.Forms.Padding(6);
             this.tvGroupings.Name = "tvGroupings";
             this.tvGroupings.Size = new System.Drawing.Size(349, 909);
             this.tvGroupings.TabIndex = 6;
@@ -288,7 +303,7 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.splitConOuter.Location = new System.Drawing.Point(22, 50);
-            this.splitConOuter.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.splitConOuter.Margin = new System.Windows.Forms.Padding(6);
             this.splitConOuter.Name = "splitConOuter";
             // 
             // splitConOuter.Panel1
@@ -309,26 +324,11 @@
             this.SelectorCtrl.AccountOwner = null;
             this.SelectorCtrl.AdjustForRefunds = true;
             this.SelectorCtrl.Location = new System.Drawing.Point(-2, 7);
-            this.SelectorCtrl.Margin = new System.Windows.Forms.Padding(11, 11, 11, 11);
+            this.SelectorCtrl.Margin = new System.Windows.Forms.Padding(11);
             this.SelectorCtrl.Name = "SelectorCtrl";
             this.SelectorCtrl.Size = new System.Drawing.Size(365, 223);
             this.SelectorCtrl.TabIndex = 7;
             this.SelectorCtrl.SelectionChanged += new Budget.TransacListSelector.SelectionChangedHandler(this.SelectorCtrl_SelectionChanged);
-            // 
-            // viewToolStripMenuItem
-            // 
-            this.viewToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tripsToolStripMenuItem});
-            this.viewToolStripMenuItem.Name = "viewToolStripMenuItem";
-            this.viewToolStripMenuItem.Size = new System.Drawing.Size(75, 34);
-            this.viewToolStripMenuItem.Text = "&View";
-            // 
-            // tripsToolStripMenuItem
-            // 
-            this.tripsToolStripMenuItem.Name = "tripsToolStripMenuItem";
-            this.tripsToolStripMenuItem.Size = new System.Drawing.Size(315, 40);
-            this.tripsToolStripMenuItem.Text = "&Trips";
-            this.tripsToolStripMenuItem.Click += new System.EventHandler(this.tripsToolStripMenuItem_Click);
             // 
             // Form1
             // 
@@ -338,7 +338,7 @@
             this.Controls.Add(this.splitConOuter);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
-            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "Form1";
             this.Text = "Form1";
             this.menuStrip1.ResumeLayout(false);
