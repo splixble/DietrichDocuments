@@ -220,6 +220,18 @@
     <Compile Include="BalanceCalculationForm.Designer.cs">
       <DependentUpon>BalanceCalculationForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="TrContextSelectDlg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TrContextSelectDlg.Designer.cs">
+      <DependentUpon>TrContextSelectDlg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TrTypeSelectDlg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TrTypeSelectDlg.Designer.cs">
+      <DependentUpon>TrTypeSelectDlg.cs</DependentUpon>
+    </Compile>
     <Compile Include="ViewTripItemizedForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -353,6 +365,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="BalanceCalculationForm.resx">
       <DependentUpon>BalanceCalculationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TrContextSelectDlg.resx">
+      <DependentUpon>TrContextSelectDlg.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TrTypeSelectDlg.resx">
+      <DependentUpon>TrTypeSelectDlg.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ViewTripItemizedForm.resx">
       <DependentUpon>ViewTripItemizedForm.cs</DependentUpon>

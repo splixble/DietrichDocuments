@@ -340,12 +340,12 @@
             this.label4.TabIndex = 13;
             this.label4.Text = "TrType:";
             // 
-            // comboTrType
+            // comboTrContext
             // 
             this.comboTrType.FormattingEnabled = true;
             this.comboTrType.Location = new System.Drawing.Point(172, 6);
             this.comboTrType.Margin = new System.Windows.Forms.Padding(6);
-            this.comboTrType.Name = "comboTrType";
+            this.comboTrType.Name = "comboTrContext";
             this.comboTrType.Size = new System.Drawing.Size(235, 32);
             this.comboTrType.TabIndex = 12;
             // 

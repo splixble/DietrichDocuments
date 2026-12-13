@@ -29,12 +29,15 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnApplyTypes = new System.Windows.Forms.Button();
             this.chBoxShowUntypedOnly = new System.Windows.Forms.CheckBox();
             this.btnSaveBudgetItems = new System.Windows.Forms.Button();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.btnSelectPatternMatches = new System.Windows.Forms.Button();
+            this.btnSetTrContext = new System.Windows.Forms.Button();
+            this.btnSetTrType = new System.Windows.Forms.Button();
             this.btnApplyToSelected = new System.Windows.Forms.Button();
             this.btnApplyOneTime = new System.Windows.Forms.Button();
             this.chBoxAcctTransfer = new System.Windows.Forms.CheckBox();
@@ -46,17 +49,17 @@
             this.btnSaveGroupingPatterns = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.gridGroupingPatterns = new System.Windows.Forms.DataGridView();
+            this.iDDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.patternDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TrTypeComboColumn = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.ForAcctXferColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.ColumnApply = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.label1 = new System.Windows.Forms.Label();
-            this.button3 = new System.Windows.Forms.Button();
-            this.iDDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.patternDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.transacTypePatternBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.mainDataSet1 = new Budget.MainDataSet();
-            this.transacTypePatternTableAdapter = new Budget.MainDataSetTableAdapters.TransacTypePatternTableAdapter();
             this.transacCtrl = new Budget.TransacEditingGridCtrl();
+            this.label1 = new System.Windows.Forms.Label();
+            this.button3 = new System.Windows.Forms.Button();
+            this.transacTypePatternTableAdapter = new Budget.MainDataSetTableAdapters.TransacTypePatternTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -69,7 +72,7 @@
             // btnApplyTypes
             // 
             this.btnApplyTypes.Location = new System.Drawing.Point(257, 13);
-            this.btnApplyTypes.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.btnApplyTypes.Margin = new System.Windows.Forms.Padding(6);
             this.btnApplyTypes.Name = "btnApplyTypes";
             this.btnApplyTypes.Size = new System.Drawing.Size(207, 42);
             this.btnApplyTypes.TabIndex = 1;
@@ -83,7 +86,7 @@
             this.chBoxShowUntypedOnly.Checked = true;
             this.chBoxShowUntypedOnly.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chBoxShowUntypedOnly.Location = new System.Drawing.Point(189, 33);
-            this.chBoxShowUntypedOnly.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.chBoxShowUntypedOnly.Margin = new System.Windows.Forms.Padding(6);
             this.chBoxShowUntypedOnly.Name = "chBoxShowUntypedOnly";
             this.chBoxShowUntypedOnly.Size = new System.Drawing.Size(209, 29);
             this.chBoxShowUntypedOnly.TabIndex = 2;
@@ -94,8 +97,8 @@
             // btnSaveBudgetItems
             // 
             this.btnSaveBudgetItems.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnSaveBudgetItems.Location = new System.Drawing.Point(0, 754);
-            this.btnSaveBudgetItems.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.btnSaveBudgetItems.Location = new System.Drawing.Point(0, 748);
+            this.btnSaveBudgetItems.Margin = new System.Windows.Forms.Padding(6);
             this.btnSaveBudgetItems.Name = "btnSaveBudgetItems";
             this.btnSaveBudgetItems.Size = new System.Drawing.Size(207, 42);
             this.btnSaveBudgetItems.TabIndex = 3;
@@ -109,12 +112,15 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.splitContainer1.Location = new System.Drawing.Point(22, 22);
-            this.splitContainer1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.splitContainer1.Margin = new System.Windows.Forms.Padding(6);
             this.splitContainer1.Name = "splitContainer1";
             this.splitContainer1.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
             // splitContainer1.Panel1
             // 
+            this.splitContainer1.Panel1.Controls.Add(this.btnSelectPatternMatches);
+            this.splitContainer1.Panel1.Controls.Add(this.btnSetTrContext);
+            this.splitContainer1.Panel1.Controls.Add(this.btnSetTrType);
             this.splitContainer1.Panel1.Controls.Add(this.btnApplyToSelected);
             this.splitContainer1.Panel1.Controls.Add(this.btnApplyOneTime);
             this.splitContainer1.Panel1.Controls.Add(this.chBoxAcctTransfer);
@@ -139,68 +145,109 @@
             this.splitContainer1.SplitterWidth = 7;
             this.splitContainer1.TabIndex = 4;
             // 
+            // btnSelectPatternMatches
+            // 
+            this.btnSelectPatternMatches.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSelectPatternMatches.Location = new System.Drawing.Point(1803, 7);
+            this.btnSelectPatternMatches.Margin = new System.Windows.Forms.Padding(6);
+            this.btnSelectPatternMatches.Name = "btnSelectPatternMatches";
+            this.btnSelectPatternMatches.Size = new System.Drawing.Size(251, 42);
+            this.btnSelectPatternMatches.TabIndex = 18;
+            this.btnSelectPatternMatches.Text = "Select Pattern Matches";
+            this.btnSelectPatternMatches.UseVisualStyleBackColor = true;
+            this.btnSelectPatternMatches.Click += new System.EventHandler(this.btnSelectPatternMatches_Click);
+            // 
+            // btnSetTrContext
+            // 
+            this.btnSetTrContext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSetTrContext.Location = new System.Drawing.Point(2304, 7);
+            this.btnSetTrContext.Margin = new System.Windows.Forms.Padding(6);
+            this.btnSetTrContext.Name = "btnSetTrContext";
+            this.btnSetTrContext.Size = new System.Drawing.Size(181, 42);
+            this.btnSetTrContext.TabIndex = 17;
+            this.btnSetTrContext.Text = "Set Context";
+            this.btnSetTrContext.UseVisualStyleBackColor = true;
+            this.btnSetTrContext.Click += new System.EventHandler(this.btnSetTrContext_Click);
+            // 
+            // btnSetTrType
+            // 
+            this.btnSetTrType.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSetTrType.Location = new System.Drawing.Point(2110, 7);
+            this.btnSetTrType.Margin = new System.Windows.Forms.Padding(6);
+            this.btnSetTrType.Name = "btnSetTrType";
+            this.btnSetTrType.Size = new System.Drawing.Size(181, 42);
+            this.btnSetTrType.TabIndex = 16;
+            this.btnSetTrType.Text = "Set Type";
+            this.btnSetTrType.UseVisualStyleBackColor = true;
+            this.btnSetTrType.Click += new System.EventHandler(this.btnSetTrType_Click);
+            // 
             // btnApplyToSelected
             // 
             this.btnApplyToSelected.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnApplyToSelected.Location = new System.Drawing.Point(2290, 0);
-            this.btnApplyToSelected.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.btnApplyToSelected.Location = new System.Drawing.Point(2294, 49);
+            this.btnApplyToSelected.Margin = new System.Windows.Forms.Padding(6);
             this.btnApplyToSelected.Name = "btnApplyToSelected";
             this.btnApplyToSelected.Size = new System.Drawing.Size(196, 42);
             this.btnApplyToSelected.TabIndex = 15;
             this.btnApplyToSelected.Text = "Apply to Selected";
             this.btnApplyToSelected.UseVisualStyleBackColor = true;
+            this.btnApplyToSelected.Visible = false;
             this.btnApplyToSelected.Click += new System.EventHandler(this.btnApplyToSelected_Click);
             // 
             // btnApplyOneTime
             // 
             this.btnApplyOneTime.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnApplyOneTime.Location = new System.Drawing.Point(2189, 0);
-            this.btnApplyOneTime.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.btnApplyOneTime.Location = new System.Drawing.Point(2193, 49);
+            this.btnApplyOneTime.Margin = new System.Windows.Forms.Padding(6);
             this.btnApplyOneTime.Name = "btnApplyOneTime";
             this.btnApplyOneTime.Size = new System.Drawing.Size(90, 42);
             this.btnApplyOneTime.TabIndex = 14;
             this.btnApplyOneTime.Text = "Apply";
             this.btnApplyOneTime.UseVisualStyleBackColor = true;
+            this.btnApplyOneTime.Visible = false;
             this.btnApplyOneTime.Click += new System.EventHandler(this.btnApplyOneTime_Click);
             // 
             // chBoxAcctTransfer
             // 
             this.chBoxAcctTransfer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.chBoxAcctTransfer.AutoSize = true;
-            this.chBoxAcctTransfer.Location = new System.Drawing.Point(2067, 7);
-            this.chBoxAcctTransfer.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.chBoxAcctTransfer.Location = new System.Drawing.Point(2071, 56);
+            this.chBoxAcctTransfer.Margin = new System.Windows.Forms.Padding(6);
             this.chBoxAcctTransfer.Name = "chBoxAcctTransfer";
             this.chBoxAcctTransfer.Size = new System.Drawing.Size(118, 29);
             this.chBoxAcctTransfer.TabIndex = 13;
             this.chBoxAcctTransfer.Text = "Acct Xfer";
             this.chBoxAcctTransfer.UseVisualStyleBackColor = true;
+            this.chBoxAcctTransfer.Visible = false;
             // 
             // label4
             // 
             this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(1542, 6);
+            this.label4.Location = new System.Drawing.Point(1546, 55);
             this.label4.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(82, 25);
             this.label4.TabIndex = 11;
             this.label4.Text = "TrType:";
+            this.label4.Visible = false;
             // 
             // comboTrType
             // 
             this.comboTrType.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.comboTrType.FormattingEnabled = true;
-            this.comboTrType.Location = new System.Drawing.Point(1633, 0);
-            this.comboTrType.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.comboTrType.Location = new System.Drawing.Point(1637, 49);
+            this.comboTrType.Margin = new System.Windows.Forms.Padding(6);
             this.comboTrType.Name = "comboTrType";
             this.comboTrType.Size = new System.Drawing.Size(402, 32);
             this.comboTrType.TabIndex = 10;
+            this.comboTrType.Visible = false;
             // 
             // tbPattern
             // 
             this.tbPattern.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.tbPattern.Location = new System.Drawing.Point(992, 2);
-            this.tbPattern.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.tbPattern.Location = new System.Drawing.Point(1255, 13);
+            this.tbPattern.Margin = new System.Windows.Forms.Padding(6);
             this.tbPattern.Name = "tbPattern";
             this.tbPattern.Size = new System.Drawing.Size(536, 29);
             this.tbPattern.TabIndex = 9;
@@ -209,7 +256,7 @@
             // 
             this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(819, 7);
+            this.label3.Location = new System.Drawing.Point(1082, 18);
             this.label3.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(164, 25);
@@ -220,7 +267,7 @@
             // 
             this.button2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.button2.Location = new System.Drawing.Point(218, 363);
-            this.button2.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.button2.Margin = new System.Windows.Forms.Padding(6);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(207, 42);
             this.button2.TabIndex = 7;
@@ -231,7 +278,7 @@
             // 
             this.btnSaveGroupingPatterns.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnSaveGroupingPatterns.Location = new System.Drawing.Point(0, 363);
-            this.btnSaveGroupingPatterns.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.btnSaveGroupingPatterns.Margin = new System.Windows.Forms.Padding(6);
             this.btnSaveGroupingPatterns.Name = "btnSaveGroupingPatterns";
             this.btnSaveGroupingPatterns.Size = new System.Drawing.Size(207, 42);
             this.btnSaveGroupingPatterns.TabIndex = 6;
@@ -265,21 +312,40 @@
             this.ForAcctXferColumn,
             this.ColumnApply});
             this.gridGroupingPatterns.DataSource = this.transacTypePatternBindingSource;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.gridGroupingPatterns.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.gridGroupingPatterns.DefaultCellStyle = dataGridViewCellStyle4;
             this.gridGroupingPatterns.Location = new System.Drawing.Point(0, 59);
-            this.gridGroupingPatterns.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.gridGroupingPatterns.Margin = new System.Windows.Forms.Padding(6);
             this.gridGroupingPatterns.Name = "gridGroupingPatterns";
             this.gridGroupingPatterns.RowHeadersWidth = 72;
             this.gridGroupingPatterns.Size = new System.Drawing.Size(2491, 293);
             this.gridGroupingPatterns.TabIndex = 0;
             this.gridGroupingPatterns.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gridGroupingPatterns_CellContentClick);
+            // 
+            // iDDataGridViewTextBoxColumn1
+            // 
+            this.iDDataGridViewTextBoxColumn1.DataPropertyName = "ID";
+            this.iDDataGridViewTextBoxColumn1.HeaderText = "ID";
+            this.iDDataGridViewTextBoxColumn1.MinimumWidth = 9;
+            this.iDDataGridViewTextBoxColumn1.Name = "iDDataGridViewTextBoxColumn1";
+            this.iDDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.iDDataGridViewTextBoxColumn1.Width = 40;
+            // 
+            // patternDataGridViewTextBoxColumn
+            // 
+            this.patternDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.patternDataGridViewTextBoxColumn.DataPropertyName = "Pattern";
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Lucida Console", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.patternDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle3;
+            this.patternDataGridViewTextBoxColumn.HeaderText = "Pattern";
+            this.patternDataGridViewTextBoxColumn.MinimumWidth = 9;
+            this.patternDataGridViewTextBoxColumn.Name = "patternDataGridViewTextBoxColumn";
             // 
             // TrTypeComboColumn
             // 
@@ -308,6 +374,28 @@
             this.ColumnApply.UseColumnTextForButtonValue = true;
             this.ColumnApply.Width = 175;
             // 
+            // transacTypePatternBindingSource
+            // 
+            this.transacTypePatternBindingSource.DataMember = "TransacTypePattern";
+            this.transacTypePatternBindingSource.DataSource = this.mainDataSet1;
+            this.transacTypePatternBindingSource.AddingNew += new System.ComponentModel.AddingNewEventHandler(this.transacTypePatternBindingSource_AddingNew);
+            // 
+            // mainDataSet1
+            // 
+            this.mainDataSet1.DataSetName = "MainDataSet";
+            this.mainDataSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // transacCtrl
+            // 
+            this.transacCtrl.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.transacCtrl.Location = new System.Drawing.Point(0, 68);
+            this.transacCtrl.Margin = new System.Windows.Forms.Padding(11);
+            this.transacCtrl.Name = "transacCtrl";
+            this.transacCtrl.Size = new System.Drawing.Size(2484, 669);
+            this.transacCtrl.TabIndex = 5;
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
@@ -324,57 +412,16 @@
             // 
             this.button3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.button3.Location = new System.Drawing.Point(240, 1194);
-            this.button3.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.button3.Margin = new System.Windows.Forms.Padding(6);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(207, 42);
             this.button3.TabIndex = 8;
             this.button3.Text = "Cancel Changes";
             this.button3.UseVisualStyleBackColor = true;
             // 
-            // iDDataGridViewTextBoxColumn1
-            // 
-            this.iDDataGridViewTextBoxColumn1.DataPropertyName = "ID";
-            this.iDDataGridViewTextBoxColumn1.HeaderText = "ID";
-            this.iDDataGridViewTextBoxColumn1.MinimumWidth = 9;
-            this.iDDataGridViewTextBoxColumn1.Name = "iDDataGridViewTextBoxColumn1";
-            this.iDDataGridViewTextBoxColumn1.ReadOnly = true;
-            this.iDDataGridViewTextBoxColumn1.Width = 40;
-            // 
-            // patternDataGridViewTextBoxColumn
-            // 
-            this.patternDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.patternDataGridViewTextBoxColumn.DataPropertyName = "Pattern";
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Lucida Console", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.patternDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle1;
-            this.patternDataGridViewTextBoxColumn.HeaderText = "Pattern";
-            this.patternDataGridViewTextBoxColumn.MinimumWidth = 9;
-            this.patternDataGridViewTextBoxColumn.Name = "patternDataGridViewTextBoxColumn";
-            // 
-            // transacTypePatternBindingSource
-            // 
-            this.transacTypePatternBindingSource.DataMember = "TransacTypePattern";
-            this.transacTypePatternBindingSource.DataSource = this.mainDataSet1;
-            this.transacTypePatternBindingSource.AddingNew += new System.ComponentModel.AddingNewEventHandler(this.transacTypePatternBindingSource_AddingNew);
-            // 
-            // mainDataSet1
-            // 
-            this.mainDataSet1.DataSetName = "MainDataSet";
-            this.mainDataSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
             // transacTypePatternTableAdapter
             // 
             this.transacTypePatternTableAdapter.ClearBeforeFill = true;
-            // 
-            // transacCtrl
-            // 
-            this.transacCtrl.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.transacCtrl.Location = new System.Drawing.Point(0, 68);
-            this.transacCtrl.Margin = new System.Windows.Forms.Padding(11);
-            this.transacCtrl.Name = "transacCtrl";
-            this.transacCtrl.Size = new System.Drawing.Size(2484, 675);
-            this.transacCtrl.TabIndex = 5;
             // 
             // GroupingAssignmentForm
             // 
@@ -383,7 +430,7 @@
             this.ClientSize = new System.Drawing.Size(2535, 1298);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.splitContainer1);
-            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "GroupingAssignmentForm";
             this.Text = "Grouping Assignment Form";
             this.Load += new System.EventHandler(this.TrTypeForm_Load);
@@ -428,5 +475,8 @@
         private System.Windows.Forms.DataGridViewComboBoxColumn TrTypeComboColumn;
         private System.Windows.Forms.DataGridViewCheckBoxColumn ForAcctXferColumn;
         private System.Windows.Forms.DataGridViewButtonColumn ColumnApply;
+        private System.Windows.Forms.Button btnSetTrType;
+        private System.Windows.Forms.Button btnSetTrContext;
+        private System.Windows.Forms.Button btnSelectPatternMatches;
     }
 }

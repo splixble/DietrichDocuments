@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GridLib;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,7 +11,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
-using GridLib;
+using static Budget.MainDataSet;
 
 namespace Budget
 {
@@ -88,6 +89,25 @@ namespace Budget
             Utils.SetImportedDataGridRowColors(transacCtrl.Grid);
         }
 
+        private void btnSelectPatternMatches_Click(object sender, EventArgs e)
+        {
+            // Don't match blank pattern:
+            if (tbPattern.Text == null || tbPattern.Text.Length == 0)
+                return;
+
+            // Clear all selections in transac grid:
+            transacCtrl.Grid.ClearSelection();
+
+            // Select all rows whose data-bound Descrip field matches pattern:
+            foreach (DataGridViewRow gridRow in transacCtrl.Grid.Rows)
+            {
+                DataRowView rowView = gridRow.DataBoundItem as DataRowView;
+                MainDataSet.TransacRow budgetRow = (MainDataSet.TransacRow)rowView.Row;
+                if (!budgetRow.IsDescripNull() && Regex.IsMatch(budgetRow.Descrip, tbPattern.Text))
+                    gridRow.Selected = true;
+            }
+        }
+
         private void btnSaveBudgetItems_Click(object sender, EventArgs e)
         {
             transacCtrl.TransacAdapter.Update(transacCtrl.TransacTable);
@@ -125,6 +145,23 @@ namespace Budget
             ApplyPatternGrouping(tbPattern.Text, comboTrType.SelectedValue as string, chBoxAcctTransfer.Checked);
         }
 
+        List<MainDataSet.TransacRow> GetSelectedTransacRows()
+        {
+            // DIAG borrowed from btnApplyToSelected_Click, which can go away now
+            List<MainDataSet.TransacRow> transacRows = new List<MainDataSet.TransacRow>();
+
+            SortedList<int, object> gridRowDict = transacCtrl.Grid.RowsContainingSelectedData();
+            if (gridRowDict != null)
+            {
+                foreach (int rowIndex in gridRowDict.Keys)
+                {
+                    DataGridViewRow gridRow = transacCtrl.Grid.Rows[rowIndex];
+                    transacRows.Add((gridRow.DataBoundItem as DataRowView).Row as MainDataSet.TransacRow);
+                }
+            }
+            return transacRows;
+        }
+
         private void btnApplyToSelected_Click(object sender, EventArgs e)
         {
             string trType = comboTrType.SelectedValue as string;
@@ -158,5 +195,44 @@ namespace Budget
         {
             // DIAG set default value of false to the AccountXfer  field -- but here? 
         }
+
+        TrTypeSelectDlg _TrTypeSelectDlg = null;
+
+        private void btnSetTrType_Click(object sender, EventArgs e)
+        {
+            // TODO: Set Trans from this dlg too
+            if (_TrTypeSelectDlg == null)
+                _TrTypeSelectDlg = new TrTypeSelectDlg();
+
+            DialogResult diaRes = _TrTypeSelectDlg.ShowDialog();
+            if (diaRes == DialogResult.OK && _TrTypeSelectDlg.SelectedTrType != null)
+            {
+                foreach (MainDataSet.TransacRow selectedTransacRow in GetSelectedTransacRows())
+                {
+                    if (selectedTransacRow.IsTrTypeNull() || selectedTransacRow.TrType != _TrTypeSelectDlg.SelectedTrType)
+                        selectedTransacRow.TrType = _TrTypeSelectDlg.SelectedTrType;
+                }
+            }
+
+        }
+
+        TrContextSelectDlg _TrContextSelectDlg = null;
+
+        private void btnSetTrContext_Click(object sender, EventArgs e)
+        {
+            if (_TrContextSelectDlg == null)
+                _TrContextSelectDlg = new TrContextSelectDlg();
+
+            DialogResult diaRes = _TrContextSelectDlg.ShowDialog();
+            if (diaRes == DialogResult.OK && _TrContextSelectDlg.SelectedTrContext != null)
+            {
+                foreach (MainDataSet.TransacRow selectedTransacRow in GetSelectedTransacRows())
+                {
+                    if (selectedTransacRow.IsTrContextNull() || selectedTransacRow.TrContext != _TrContextSelectDlg.SelectedTrContext)
+                        selectedTransacRow.TrType = _TrContextSelectDlg.SelectedTrContext;
+                }
+            }
+        }
+
     }
 }

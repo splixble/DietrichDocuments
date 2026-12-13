@@ -193,7 +193,7 @@ namespace Budget
             RefundIDCol.ValueMember = "RefundID";
             RefundIDCol.DisplayMember = "RefundName";
 
-            // comboTrType has to contain a null item:
+            // comboTrContext has to contain a null item:
             _TransacTypeAdapter.FillWithNullRow(_TransacTypeTable);
             comboTrType.DataSource = _TransacTypeTable;
             comboTrType.ValueMember = "TrTypeID";
@@ -228,7 +228,7 @@ namespace Budget
 
         public void UpdateTransacFilter(string filterText)
         {
-            // DIAG make ctrls like comboTrType interact correctly
+            // DIAG make ctrls like comboTrContext interact correctly
             BindingSrc.Filter = filterText;
         }
 
