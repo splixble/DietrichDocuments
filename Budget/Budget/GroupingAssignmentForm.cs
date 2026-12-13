@@ -229,7 +229,7 @@ namespace Budget
                 foreach (MainDataSet.TransacRow selectedTransacRow in GetSelectedTransacRows())
                 {
                     if (selectedTransacRow.IsTrContextNull() || selectedTransacRow.TrContext != _TrContextSelectDlg.SelectedTrContext)
-                        selectedTransacRow.TrType = _TrContextSelectDlg.SelectedTrContext;
+                        selectedTransacRow.TrContext = _TrContextSelectDlg.SelectedTrContext;
                 }
             }
         }
