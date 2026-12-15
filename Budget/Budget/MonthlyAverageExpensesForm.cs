@@ -50,7 +50,7 @@ namespace Budget
             {
                 MainDataSet.ViewGroupingsRow groupingRow = grid1.TotalsData.GroupingsTbl.FindByGroupingKey(groupingKey);
                 if (groupingRow != null && groupingRow.IsTopLevel == 0 && groupingRow.IsIncome == 0 
-                    && (groupingRow.GroupingType == Constants.GroupingType.TransacsByType || groupingRow.GroupingType == Constants.GroupingType.TransacsByContext)) // DIAG Needed TrByContext?
+                    && (groupingRow.GroupingType == Constants.GroupingType.TransacsByType || groupingRow.GroupingType == Constants.GroupingType.TransacsByVenture)) // DIAG Needed TrByVenture?
                     keysDisplayed.Add(groupingKey);
             }
 

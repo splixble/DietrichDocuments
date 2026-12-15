@@ -29,10 +29,23 @@
         private void InitializeComponent()
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TransacEditingGridCtrl));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TransacEditingGridCtrl));
             this.grid1 = new System.Windows.Forms.DataGridView();
+            this.transacTableBindingSource1 = new Budget.TransacTableBindingSource();
+            this.tbFilter = new System.Windows.Forms.TextBox();
+            this.lblStatus = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.comboTrType = new System.Windows.Forms.ComboBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.panelTop = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.comboVenture = new System.Windows.Forms.ComboBox();
+            this.panelMiddle = new System.Windows.Forms.Panel();
+            this.panelBottom = new System.Windows.Forms.Panel();
+            this.mainDataSet = new Budget.MainDataSet();
+            this.transacTableAdapter = new Budget.MainDataSetTableAdapters.TransacTableAdapter();
             this.iDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.trDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CardTransDateColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -43,8 +56,8 @@
             this.trCodeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TrTypeComboColumn = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.TrType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TrContextComboColumn = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.TrContext = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.VentureComboColumn = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.Venture = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.accountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.RefundIDCol = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.RefundNotes = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -54,25 +67,12 @@
             this.acctTransferDataGridViewCheckBoxColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.AmountNegatedColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.IsIncomeColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.transacTableBindingSource1 = new Budget.TransacTableBindingSource();
-            this.mainDataSet = new Budget.MainDataSet();
-            this.tbFilter = new System.Windows.Forms.TextBox();
-            this.lblStatus = new System.Windows.Forms.Label();
-            this.transacTableAdapter = new Budget.MainDataSetTableAdapters.TransacTableAdapter();
-            this.label4 = new System.Windows.Forms.Label();
-            this.comboTrType = new System.Windows.Forms.ComboBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.panelTop = new System.Windows.Forms.Panel();
-            this.panelMiddle = new System.Windows.Forms.Panel();
-            this.panelBottom = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.comboTrContext = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.grid1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.transacTableBindingSource1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.mainDataSet)).BeginInit();
             this.panelTop.SuspendLayout();
             this.panelMiddle.SuspendLayout();
             this.panelBottom.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.mainDataSet)).BeginInit();
             this.SuspendLayout();
             // 
             // grid1
@@ -95,8 +95,8 @@
             this.trCodeDataGridViewTextBoxColumn,
             this.TrTypeComboColumn,
             this.TrType,
-            this.TrContextComboColumn,
-            this.TrContext,
+            this.VentureComboColumn,
+            this.Venture,
             this.accountDataGridViewTextBoxColumn,
             this.RefundIDCol,
             this.RefundNotes,
@@ -122,6 +122,126 @@
             this.grid1.Size = new System.Drawing.Size(2558, 783);
             this.grid1.TabIndex = 1;
             this.grid1.RowsAdded += new System.Windows.Forms.DataGridViewRowsAddedEventHandler(this.gridBudgetItems_RowsAdded);
+            // 
+            // transacTableBindingSource1
+            // 
+            this.transacTableBindingSource1.Sort = "";
+            // 
+            // tbFilter
+            // 
+            this.tbFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.tbFilter.Location = new System.Drawing.Point(941, 6);
+            this.tbFilter.Margin = new System.Windows.Forms.Padding(6);
+            this.tbFilter.Name = "tbFilter";
+            this.tbFilter.Size = new System.Drawing.Size(1551, 29);
+            this.tbFilter.TabIndex = 3;
+            this.tbFilter.Validated += new System.EventHandler(this.tbFilter_Validated);
+            // 
+            // lblStatus
+            // 
+            this.lblStatus.AutoSize = true;
+            this.lblStatus.Location = new System.Drawing.Point(6, 0);
+            this.lblStatus.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.lblStatus.Name = "lblStatus";
+            this.lblStatus.Size = new System.Drawing.Size(43, 25);
+            this.lblStatus.TabIndex = 4;
+            this.lblStatus.Text = "- - -";
+            this.lblStatus.Visible = false;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(86, 11);
+            this.label4.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(82, 25);
+            this.label4.TabIndex = 13;
+            this.label4.Text = "TrType:";
+            // 
+            // comboTrType
+            // 
+            this.comboTrType.FormattingEnabled = true;
+            this.comboTrType.Location = new System.Drawing.Point(172, 6);
+            this.comboTrType.Margin = new System.Windows.Forms.Padding(6);
+            this.comboTrType.Name = "comboTrType";
+            this.comboTrType.Size = new System.Drawing.Size(235, 32);
+            this.comboTrType.TabIndex = 12;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.Blue;
+            this.label1.Location = new System.Drawing.Point(7, 11);
+            this.label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(70, 25);
+            this.label1.TabIndex = 14;
+            this.label1.Text = "Filters:";
+            // 
+            // panelTop
+            // 
+            this.panelTop.Controls.Add(this.label2);
+            this.panelTop.Controls.Add(this.comboVenture);
+            this.panelTop.Controls.Add(this.label4);
+            this.panelTop.Controls.Add(this.label1);
+            this.panelTop.Controls.Add(this.comboTrType);
+            this.panelTop.Controls.Add(this.tbFilter);
+            this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelTop.Location = new System.Drawing.Point(0, 0);
+            this.panelTop.Margin = new System.Windows.Forms.Padding(6);
+            this.panelTop.Name = "panelTop";
+            this.panelTop.Size = new System.Drawing.Size(2558, 55);
+            this.panelTop.TabIndex = 15;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(447, 9);
+            this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(105, 25);
+            this.label2.TabIndex = 16;
+            this.label2.Text = "TrContext:";
+            // 
+            // comboVenture
+            // 
+            this.comboVenture.FormattingEnabled = true;
+            this.comboVenture.Location = new System.Drawing.Point(550, 6);
+            this.comboVenture.Margin = new System.Windows.Forms.Padding(6);
+            this.comboVenture.Name = "comboVenture";
+            this.comboVenture.Size = new System.Drawing.Size(235, 32);
+            this.comboVenture.TabIndex = 15;
+            // 
+            // panelMiddle
+            // 
+            this.panelMiddle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panelMiddle.Controls.Add(this.grid1);
+            this.panelMiddle.Location = new System.Drawing.Point(0, 55);
+            this.panelMiddle.Margin = new System.Windows.Forms.Padding(6);
+            this.panelMiddle.Name = "panelMiddle";
+            this.panelMiddle.Size = new System.Drawing.Size(2558, 783);
+            this.panelMiddle.TabIndex = 15;
+            // 
+            // panelBottom
+            // 
+            this.panelBottom.Controls.Add(this.lblStatus);
+            this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelBottom.Location = new System.Drawing.Point(0, 840);
+            this.panelBottom.Margin = new System.Windows.Forms.Padding(6);
+            this.panelBottom.Name = "panelBottom";
+            this.panelBottom.Size = new System.Drawing.Size(2558, 44);
+            this.panelBottom.TabIndex = 2;
+            // 
+            // mainDataSet
+            // 
+            this.mainDataSet.DataSetName = "MainDataSet";
+            this.mainDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // transacTableAdapter
+            // 
+            this.transacTableAdapter.ClearBeforeFill = true;
             // 
             // iDDataGridViewTextBoxColumn
             // 
@@ -209,22 +329,22 @@
             this.TrType.ReadOnly = true;
             this.TrType.Width = 36;
             // 
-            // TrContextComboColumn
+            // VentureComboColumn
             // 
-            this.TrContextComboColumn.DataPropertyName = "TrContext";
-            this.TrContextComboColumn.HeaderText = "TrContext";
-            this.TrContextComboColumn.MinimumWidth = 9;
-            this.TrContextComboColumn.Name = "TrContextComboColumn";
-            this.TrContextComboColumn.Width = 130;
+            this.VentureComboColumn.DataPropertyName = "Venture";
+            this.VentureComboColumn.HeaderText = "Venture";
+            this.VentureComboColumn.MinimumWidth = 9;
+            this.VentureComboColumn.Name = "VentureComboColumn";
+            this.VentureComboColumn.Width = 130;
             // 
-            // TrContext
+            // Venture
             // 
-            this.TrContext.DataPropertyName = "TrContext";
-            this.TrContext.HeaderText = "TrContext";
-            this.TrContext.MinimumWidth = 9;
-            this.TrContext.Name = "TrContext";
-            this.TrContext.ReadOnly = true;
-            this.TrContext.Width = 36;
+            this.Venture.DataPropertyName = "Venture";
+            this.Venture.HeaderText = "Venture";
+            this.Venture.MinimumWidth = 9;
+            this.Venture.Name = "Venture";
+            this.Venture.ReadOnly = true;
+            this.Venture.Width = 36;
             // 
             // accountDataGridViewTextBoxColumn
             // 
@@ -296,126 +416,6 @@
             this.IsIncomeColumn.Name = "IsIncomeColumn";
             this.IsIncomeColumn.Width = 40;
             // 
-            // transacTableBindingSource1
-            // 
-            this.transacTableBindingSource1.Sort = "";
-            // 
-            // mainDataSet
-            // 
-            this.mainDataSet.DataSetName = "MainDataSet";
-            this.mainDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // tbFilter
-            // 
-            this.tbFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.tbFilter.Location = new System.Drawing.Point(941, 6);
-            this.tbFilter.Margin = new System.Windows.Forms.Padding(6);
-            this.tbFilter.Name = "tbFilter";
-            this.tbFilter.Size = new System.Drawing.Size(1551, 29);
-            this.tbFilter.TabIndex = 3;
-            this.tbFilter.Validated += new System.EventHandler(this.tbFilter_Validated);
-            // 
-            // lblStatus
-            // 
-            this.lblStatus.AutoSize = true;
-            this.lblStatus.Location = new System.Drawing.Point(6, 0);
-            this.lblStatus.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(43, 25);
-            this.lblStatus.TabIndex = 4;
-            this.lblStatus.Text = "- - -";
-            this.lblStatus.Visible = false;
-            // 
-            // transacTableAdapter
-            // 
-            this.transacTableAdapter.ClearBeforeFill = true;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(86, 11);
-            this.label4.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(82, 25);
-            this.label4.TabIndex = 13;
-            this.label4.Text = "TrType:";
-            // 
-            // comboTrContext
-            // 
-            this.comboTrType.FormattingEnabled = true;
-            this.comboTrType.Location = new System.Drawing.Point(172, 6);
-            this.comboTrType.Margin = new System.Windows.Forms.Padding(6);
-            this.comboTrType.Name = "comboTrContext";
-            this.comboTrType.Size = new System.Drawing.Size(235, 32);
-            this.comboTrType.TabIndex = 12;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.ForeColor = System.Drawing.Color.Blue;
-            this.label1.Location = new System.Drawing.Point(7, 11);
-            this.label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(70, 25);
-            this.label1.TabIndex = 14;
-            this.label1.Text = "Filters:";
-            // 
-            // panelTop
-            // 
-            this.panelTop.Controls.Add(this.label2);
-            this.panelTop.Controls.Add(this.comboTrContext);
-            this.panelTop.Controls.Add(this.label4);
-            this.panelTop.Controls.Add(this.label1);
-            this.panelTop.Controls.Add(this.comboTrType);
-            this.panelTop.Controls.Add(this.tbFilter);
-            this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelTop.Location = new System.Drawing.Point(0, 0);
-            this.panelTop.Margin = new System.Windows.Forms.Padding(6);
-            this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(2558, 55);
-            this.panelTop.TabIndex = 15;
-            // 
-            // panelMiddle
-            // 
-            this.panelMiddle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panelMiddle.Controls.Add(this.grid1);
-            this.panelMiddle.Location = new System.Drawing.Point(0, 55);
-            this.panelMiddle.Margin = new System.Windows.Forms.Padding(6);
-            this.panelMiddle.Name = "panelMiddle";
-            this.panelMiddle.Size = new System.Drawing.Size(2558, 783);
-            this.panelMiddle.TabIndex = 15;
-            // 
-            // panelBottom
-            // 
-            this.panelBottom.Controls.Add(this.lblStatus);
-            this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelBottom.Location = new System.Drawing.Point(0, 840);
-            this.panelBottom.Margin = new System.Windows.Forms.Padding(6);
-            this.panelBottom.Name = "panelBottom";
-            this.panelBottom.Size = new System.Drawing.Size(2558, 44);
-            this.panelBottom.TabIndex = 2;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(447, 9);
-            this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(105, 25);
-            this.label2.TabIndex = 16;
-            this.label2.Text = "TrContext:";
-            // 
-            // comboTrContext
-            // 
-            this.comboTrContext.FormattingEnabled = true;
-            this.comboTrContext.Location = new System.Drawing.Point(550, 6);
-            this.comboTrContext.Margin = new System.Windows.Forms.Padding(6);
-            this.comboTrContext.Name = "comboTrContext";
-            this.comboTrContext.Size = new System.Drawing.Size(235, 32);
-            this.comboTrContext.TabIndex = 15;
-            // 
             // TransacEditingGridCtrl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 24F);
@@ -428,12 +428,12 @@
             this.Size = new System.Drawing.Size(2558, 884);
             ((System.ComponentModel.ISupportInitialize)(this.grid1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.transacTableBindingSource1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.mainDataSet)).EndInit();
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
             this.panelMiddle.ResumeLayout(false);
             this.panelBottom.ResumeLayout(false);
             this.panelBottom.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.mainDataSet)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -452,6 +452,8 @@
         private System.Windows.Forms.Panel panelMiddle;
         private System.Windows.Forms.Panel panelBottom;
         private TransacTableBindingSource transacTableBindingSource1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.ComboBox comboVenture;
         private System.Windows.Forms.DataGridViewTextBoxColumn iDDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn trDateDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn CardTransDateColumn;
@@ -462,8 +464,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn trCodeDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewComboBoxColumn TrTypeComboColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn TrType;
-        private System.Windows.Forms.DataGridViewComboBoxColumn TrContextComboColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TrContext;
+        private System.Windows.Forms.DataGridViewComboBoxColumn VentureComboColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Venture;
         private System.Windows.Forms.DataGridViewTextBoxColumn accountDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewComboBoxColumn RefundIDCol;
         private System.Windows.Forms.DataGridViewTextBoxColumn RefundNotes;
@@ -473,7 +475,5 @@
         private System.Windows.Forms.DataGridViewCheckBoxColumn acctTransferDataGridViewCheckBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn AmountNegatedColumn;
         private System.Windows.Forms.DataGridViewCheckBoxColumn IsIncomeColumn;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ComboBox comboTrContext;
     }
 }

@@ -146,8 +146,8 @@ namespace Budget
         TransacTypeTableAdapter _TransacTypeAdapter = new TransacTypeTableAdapter();
         MainDataSet.TransacTypeDataTable _TransacTypeTable = new MainDataSet.TransacTypeDataTable();
 
-        TransacContextTableAdapter _TransacContextAdapter = new TransacContextTableAdapter();
-        MainDataSet.TransacContextDataTable _TransacContextTable = new MainDataSet.TransacContextDataTable();
+        VentureTableAdapter _VentureAdapter = new VentureTableAdapter();
+        MainDataSet.VentureDataTable _VentureTable = new MainDataSet.VentureDataTable();
 
         protected override void OnLoad(EventArgs e)
         {
@@ -185,27 +185,27 @@ namespace Budget
             TrTypeComboColumn.ValueMember = "TrTypeID";
             TrTypeComboColumn.DisplayMember = "CodeAndName";
 
-            TrContextComboColumn.DataSource = Program.LookupTableSet.MainDataSet.TransacContext;
-            TrContextComboColumn.ValueMember = "ContextID";
-            TrContextComboColumn.DisplayMember = "CodeAndName";
+            VentureComboColumn.DataSource = Program.LookupTableSet.MainDataSet.Venture;
+            VentureComboColumn.ValueMember = "VentureID";
+            VentureComboColumn.DisplayMember = "CodeAndName";
 
             RefundIDCol.DataSource = Program.LookupTableSet.MainDataSet.Refund;
             RefundIDCol.ValueMember = "RefundID";
             RefundIDCol.DisplayMember = "RefundName";
 
-            // comboTrContext has to contain a null item:
+            // comboVenture has to contain a null item:
             _TransacTypeAdapter.FillWithNullRow(_TransacTypeTable);
             comboTrType.DataSource = _TransacTypeTable;
             comboTrType.ValueMember = "TrTypeID";
             comboTrType.DisplayMember = "CodeAndName";
             comboTrType.SelectionChangeCommitted += Combo_SelectionChangeCommitted;
 
-            // comboTrContext has to contain a null item:
-            _TransacContextAdapter.FillWithNullRow(_TransacContextTable);
-            comboTrContext.DataSource = _TransacContextTable;
-            comboTrContext.ValueMember = "ContextID";
-            comboTrContext.DisplayMember = "CodeAndName";
-            comboTrContext.SelectionChangeCommitted += Combo_SelectionChangeCommitted;
+            // comboVenture has to contain a null item:
+            _VentureAdapter.FillWithNullRow(_VentureTable);
+            comboVenture.DataSource = _VentureTable;
+            comboVenture.ValueMember = "VentureID";
+            comboVenture.DisplayMember = "CodeAndName";
+            comboVenture.SelectionChangeCommitted += Combo_SelectionChangeCommitted;
 
             // DIAG only do this if it uses it
             //UpdateAmountNegatedDisplayedValues();
@@ -228,7 +228,7 @@ namespace Budget
 
         public void UpdateTransacFilter(string filterText)
         {
-            // DIAG make ctrls like comboTrContext interact correctly
+            // DIAG make ctrls like comboVenture interact correctly
             BindingSrc.Filter = filterText;
         }
 

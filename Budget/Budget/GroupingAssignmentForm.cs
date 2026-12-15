@@ -216,20 +216,20 @@ namespace Budget
 
         }
 
-        TrContextSelectDlg _TrContextSelectDlg = null;
+        VentureSelectDlg _VentureSelectDlg = null;
 
-        private void btnSetTrContext_Click(object sender, EventArgs e)
+        private void btnSetVenture_Click(object sender, EventArgs e)
         {
-            if (_TrContextSelectDlg == null)
-                _TrContextSelectDlg = new TrContextSelectDlg();
+            if (_VentureSelectDlg == null)
+                _VentureSelectDlg = new VentureSelectDlg();
 
-            DialogResult diaRes = _TrContextSelectDlg.ShowDialog();
-            if (diaRes == DialogResult.OK && _TrContextSelectDlg.SelectedTrContext != null)
+            DialogResult diaRes = _VentureSelectDlg.ShowDialog();
+            if (diaRes == DialogResult.OK && _VentureSelectDlg.SelectedVenture != null)
             {
                 foreach (MainDataSet.TransacRow selectedTransacRow in GetSelectedTransacRows())
                 {
-                    if (selectedTransacRow.IsTrContextNull() || selectedTransacRow.TrContext != _TrContextSelectDlg.SelectedTrContext)
-                        selectedTransacRow.TrContext = _TrContextSelectDlg.SelectedTrContext;
+                    if (selectedTransacRow.IsVentureNull() || selectedTransacRow.Venture != _VentureSelectDlg.SelectedVenture)
+                        selectedTransacRow.Venture = _VentureSelectDlg.SelectedVenture;
                 }
             }
         }

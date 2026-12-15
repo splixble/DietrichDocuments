@@ -69,13 +69,13 @@
             this.label4.TabIndex = 13;
             this.label4.Text = "TrType:";
             // 
-            // comboTrContext
+            // comboVenture
             // 
             this.comboTrType.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.comboTrType.FormattingEnabled = true;
             this.comboTrType.Location = new System.Drawing.Point(117, 42);
             this.comboTrType.Margin = new System.Windows.Forms.Padding(6);
-            this.comboTrType.Name = "comboTrContext";
+            this.comboTrType.Name = "comboVenture";
             this.comboTrType.Size = new System.Drawing.Size(402, 32);
             this.comboTrType.TabIndex = 12;
             // 

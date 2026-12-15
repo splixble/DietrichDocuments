@@ -1,6 +1,6 @@
 ﻿namespace Budget
 {
-    partial class TrContextSelectDlg
+    partial class VentureSelectDlg
     {
         /// <summary>
         /// Required designer variable.
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.label4 = new System.Windows.Forms.Label();
-            this.comboTrContext = new System.Windows.Forms.ComboBox();
+            this.comboVenture = new System.Windows.Forms.ComboBox();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
             this.SuspendLayout();
@@ -45,15 +45,15 @@
             this.label4.TabIndex = 13;
             this.label4.Text = "TrType:";
             // 
-            // comboTrContext
+            // comboVenture
             // 
-            this.comboTrContext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.comboTrContext.FormattingEnabled = true;
-            this.comboTrContext.Location = new System.Drawing.Point(117, 42);
-            this.comboTrContext.Margin = new System.Windows.Forms.Padding(6);
-            this.comboTrContext.Name = "comboTrContext";
-            this.comboTrContext.Size = new System.Drawing.Size(402, 32);
-            this.comboTrContext.TabIndex = 12;
+            this.comboVenture.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.comboVenture.FormattingEnabled = true;
+            this.comboVenture.Location = new System.Drawing.Point(117, 42);
+            this.comboVenture.Margin = new System.Windows.Forms.Padding(6);
+            this.comboVenture.Name = "comboVenture";
+            this.comboVenture.Size = new System.Drawing.Size(402, 32);
+            this.comboVenture.TabIndex = 12;
             // 
             // btnCancel
             // 
@@ -79,7 +79,7 @@
             this.btnSave.Text = "Save Changes";
             this.btnSave.UseVisualStyleBackColor = true;
             // 
-            // TrContextSelectDlg
+            // VentureSelectDlg
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -87,10 +87,10 @@
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.comboTrContext);
-            this.Name = "TrContextSelectDlg";
-            this.Text = "TrContextSelectDlg";
-            this.Shown += new System.EventHandler(this.TrContextSelectDlg_Shown);
+            this.Controls.Add(this.comboVenture);
+            this.Name = "VentureSelectDlg";
+            this.Text = "VentureSelectDlg";
+            this.Shown += new System.EventHandler(this.VentureSelectDlg_Shown);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -98,7 +98,7 @@
 
         #endregion
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.ComboBox comboTrContext;
+        private System.Windows.Forms.ComboBox comboVenture;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnSave;
     }

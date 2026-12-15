@@ -36,7 +36,7 @@
             this.btnSaveBudgetItems = new System.Windows.Forms.Button();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.btnSelectPatternMatches = new System.Windows.Forms.Button();
-            this.btnSetTrContext = new System.Windows.Forms.Button();
+            this.btnSetVenture = new System.Windows.Forms.Button();
             this.btnSetTrType = new System.Windows.Forms.Button();
             this.btnApplyToSelected = new System.Windows.Forms.Button();
             this.btnApplyOneTime = new System.Windows.Forms.Button();
@@ -97,7 +97,7 @@
             // btnSaveBudgetItems
             // 
             this.btnSaveBudgetItems.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnSaveBudgetItems.Location = new System.Drawing.Point(0, 748);
+            this.btnSaveBudgetItems.Location = new System.Drawing.Point(0, 745);
             this.btnSaveBudgetItems.Margin = new System.Windows.Forms.Padding(6);
             this.btnSaveBudgetItems.Name = "btnSaveBudgetItems";
             this.btnSaveBudgetItems.Size = new System.Drawing.Size(207, 42);
@@ -119,7 +119,7 @@
             // splitContainer1.Panel1
             // 
             this.splitContainer1.Panel1.Controls.Add(this.btnSelectPatternMatches);
-            this.splitContainer1.Panel1.Controls.Add(this.btnSetTrContext);
+            this.splitContainer1.Panel1.Controls.Add(this.btnSetVenture);
             this.splitContainer1.Panel1.Controls.Add(this.btnSetTrType);
             this.splitContainer1.Panel1.Controls.Add(this.btnApplyToSelected);
             this.splitContainer1.Panel1.Controls.Add(this.btnApplyOneTime);
@@ -157,17 +157,17 @@
             this.btnSelectPatternMatches.UseVisualStyleBackColor = true;
             this.btnSelectPatternMatches.Click += new System.EventHandler(this.btnSelectPatternMatches_Click);
             // 
-            // btnSetTrContext
+            // btnSetVenture
             // 
-            this.btnSetTrContext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSetTrContext.Location = new System.Drawing.Point(2304, 7);
-            this.btnSetTrContext.Margin = new System.Windows.Forms.Padding(6);
-            this.btnSetTrContext.Name = "btnSetTrContext";
-            this.btnSetTrContext.Size = new System.Drawing.Size(181, 42);
-            this.btnSetTrContext.TabIndex = 17;
-            this.btnSetTrContext.Text = "Set Context";
-            this.btnSetTrContext.UseVisualStyleBackColor = true;
-            this.btnSetTrContext.Click += new System.EventHandler(this.btnSetTrContext_Click);
+            this.btnSetVenture.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSetVenture.Location = new System.Drawing.Point(2304, 7);
+            this.btnSetVenture.Margin = new System.Windows.Forms.Padding(6);
+            this.btnSetVenture.Name = "btnSetVenture";
+            this.btnSetVenture.Size = new System.Drawing.Size(181, 42);
+            this.btnSetVenture.TabIndex = 17;
+            this.btnSetVenture.Text = "Set Venture";
+            this.btnSetVenture.UseVisualStyleBackColor = true;
+            this.btnSetVenture.Click += new System.EventHandler(this.btnSetVenture_Click);
             // 
             // btnSetTrType
             // 
@@ -393,7 +393,7 @@
             this.transacCtrl.Location = new System.Drawing.Point(0, 68);
             this.transacCtrl.Margin = new System.Windows.Forms.Padding(11);
             this.transacCtrl.Name = "transacCtrl";
-            this.transacCtrl.Size = new System.Drawing.Size(2484, 669);
+            this.transacCtrl.Size = new System.Drawing.Size(2484, 666);
             this.transacCtrl.TabIndex = 5;
             // 
             // label1
@@ -476,7 +476,7 @@
         private System.Windows.Forms.DataGridViewCheckBoxColumn ForAcctXferColumn;
         private System.Windows.Forms.DataGridViewButtonColumn ColumnApply;
         private System.Windows.Forms.Button btnSetTrType;
-        private System.Windows.Forms.Button btnSetTrContext;
+        private System.Windows.Forms.Button btnSetVenture;
         private System.Windows.Forms.Button btnSelectPatternMatches;
     }
 }
